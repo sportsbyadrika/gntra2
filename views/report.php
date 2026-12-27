@@ -36,7 +36,7 @@ $details = array_filter([
 </div>
 <main class="report">
     <h1>Confidential Performance Evaluation</h1>
-    <p class="report-group"><?= $onRole ? 'On-role Staff: Part evaluation, not for any promotion' : 'Empanelled Staff: Performance evaluation' ?></p>
+    <p class="report-group"><?= $onRole ? 'On-role Staff (IKM Employees): Part evaluation, not for any promotion' : 'Empanelled Staff: Performance evaluation' ?></p>
 
     <table>
         <?php foreach ($details as $label => $value): ?><tr><th scope="row"><?= e($label) ?></th><td><?= e($value) ?></td></tr><?php endforeach ?>

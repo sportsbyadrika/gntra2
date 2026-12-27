@@ -41,7 +41,7 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 | Category | Roles allowed |
 | --- | --- |
 | Empanelled | Software, Mobile, Data, UI-UX, Help Desk |
-| On-role (part evaluation, not for any promotion) | Software, Mobile, QA, Data |
+| On-role (IKM Employees): part evaluation, not for any promotion | Software, Mobile, QA, Data |
 
 Total = points ÷ (5 × questions scored, leaving out NA) × 100. Grades: A+ from 90, A from 75, B from 60, C from 45, D below 45.
 

@@ -28,7 +28,7 @@ $p = static fn (string $k) => e($person[$k] ?? '');
                     <option value="<?= $r['id'] ?>" data-empanelled="<?= (int) $r['allows_empanelled'] ?>" data-on_role="<?= (int) $r['allows_on_role'] ?>"<?= selected($r['id'], $person['role_id'] ?? '') ?>><?= e($r['label'] === 'Help Desk' ? 'Help Desk (Building Permit)' : $r['label']) ?></option>
                 <?php endforeach ?>
             </select>
-            <p class="hint">QA is for on-role staff only. UI-UX and Help Desk are for empanelled staff only.</p>
+            <p class="hint">QA is for On-role (IKM Employees) staff only. UI-UX and Help Desk are for Empanelled staff only.</p>
         </div>
         <div>
             <label class="label" for="sub_module_id">Module and Sub-Module</label>

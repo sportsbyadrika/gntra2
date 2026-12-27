@@ -214,7 +214,7 @@ final class Lead
             'agency'        => input('agency', 150),
         ];
         if (!isset(Scoring::RECOMMENDATIONS[$v['category']])) {
-            return [$v, 'Choose Empanelled or On-role.'];
+            return [$v, 'Choose Empanelled or On-role (IKM Employees).'];
         }
         if ($v['category'] !== 'empanelled') {
             $v['agency'] = '';
@@ -224,7 +224,7 @@ final class Lead
             return [$v, 'Choose a role.'];
         }
         if (!$role['allows_' . $v['category']]) {
-            return [$v, $role['label'] . ' is not available for ' . strtolower(category_label($v['category'])) . ' staff.'];
+            return [$v, $role['label'] . ' is not available for ' . category_label($v['category']) . ' staff.'];
         }
         $sub = Db::row('SELECT s.id FROM sub_modules s JOIN modules m ON m.id = s.module_id WHERE s.id = ? AND m.user_id = ?', [$v['sub_module_id'], self::uid()]);
         if (!$sub) {

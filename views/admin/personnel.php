@@ -8,7 +8,7 @@
 <form method="get" action="<?= e(url('/admin/personnel')) ?>" class="mb-4 flex flex-wrap gap-2" data-auto-submit>
     <input type="hidden" name="status" value="<?= e($filters['status']) ?>">
     <input class="field field-sm w-full sm:w-52" type="search" name="q" placeholder="Search name or ID..." aria-label="Search name or ID" value="<?= e($filters['q']) ?>">
-    <?php foreach ([['user', 'All team leads', $leads], ['module', 'All modules', $modules], ['sub_module', 'All sub-modules', $subs], ['category', 'All categories', ['empanelled' => 'Empanelled', 'on_role' => 'On-role']], ['role', 'All roles', array_column($roles, 'label', 'code')]] as [$name, $all, $options]): ?>
+    <?php foreach ([['user', 'All team leads', $leads], ['module', 'All modules', $modules], ['sub_module', 'All sub-modules', $subs], ['category', 'All categories', ['empanelled' => 'Empanelled', 'on_role' => category_label('on_role')]], ['role', 'All roles', array_column($roles, 'label', 'code')]] as [$name, $all, $options]): ?>
         <select class="field field-sm w-auto max-w-[14rem]" name="<?= $name ?>" aria-label="<?= $all ?>"><option value=""><?= $all ?></option><?php foreach ($options as $k => $label): ?><option value="<?= e($k) ?>"<?= selected($k, $filters[$name]) ?>><?= e($label) ?></option><?php endforeach ?></select>
     <?php endforeach ?>
     <button class="btn btn-light btn-sm">Search</button>

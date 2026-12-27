@@ -188,7 +188,7 @@ foreach (['software' => 11, 'mobile' => 11, 'qa' => 1, 'data' => 11, 'ui-ux' => 
 }
 check('agency kept for empanelled only', Db::value('SELECT agency FROM personnel WHERE id = ?', [$people['software empanelled']]) === 'Agency X' && Db::value('SELECT agency FROM personnel WHERE id = ?', [$people['software on_role']]) === '');
 $a->get('/dashboard');
-check('Empanelled group comes before On-role', strpos($a->body, 'Empanelled Staff: Performance evaluation') < strpos($a->body, 'On-role Staff: Part evaluation, not for any promotion'));
+check('Empanelled group comes before On-role', strpos($a->body, 'Empanelled Staff: Performance evaluation') < strpos($a->body, 'On-role Staff (IKM Employees): Part evaluation, not for any promotion'));
 
 echo "Questions\n";
 $file = json_decode(file_get_contents(ROOT . '/docs/questions.json'), true);
@@ -287,7 +287,7 @@ check('final score needs a reason and must be 0 to 100', $bad(['final_score' => 
 check('review saved, original kept', $bad(['final_score' => '80.5', 'review_reason' => 'Evened out', 'discussed_on' => date('Y-m-d')]) === 303 && Db::value('SELECT total FROM assessments WHERE personnel_id = ?', [$p]) === '88.0' && $admin->follow()->has('80.5'));
 $admin->get("/admin/personnel/$p/report");
 check('admin report includes the review, team lead report does not', $admin->has('80.5') && $admin->has('Evened out') && !$a->get("/personnel/$p/report")->has('Evened out'));
-check('on-role report says it is a part evaluation', $a->get("/personnel/$q/report")->has('Part evaluation, not for any promotion') && $a->has('60.0'));
+check('on-role report says it is a part evaluation', $a->get("/personnel/$q/report")->has('On-role Staff (IKM Employees): Part evaluation, not for any promotion') && $a->has('60.0'));
 $a->get('/dashboard');
 Db::run('UPDATE personnel SET name = ? WHERE id = ?', ['=1+1', $q]);
 $csv = $admin->get('/admin/export-all');

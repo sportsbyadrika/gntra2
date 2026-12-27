@@ -15,7 +15,7 @@ $onRole = $person['category'] === 'on_role';
         <div class="flex flex-wrap items-start justify-between gap-3">
             <div class="min-w-0">
                 <h1 class="text-lg font-semibold"><?= e($person['name']) ?></h1>
-                <p class="text-sm font-medium <?= $onRole ? 'text-emerald-800' : 'text-amber-800' ?>"><?= $onRole ? 'On-role Staff: Part evaluation, not for any promotion' : 'Empanelled Staff: Performance evaluation' ?></p>
+                <p class="text-sm font-medium <?= $onRole ? 'text-emerald-800' : 'text-amber-800' ?>"><?= $onRole ? 'On-role Staff (IKM Employees): Part evaluation, not for any promotion' : 'Empanelled Staff: Performance evaluation' ?></p>
             </div>
             <div class="text-right"><?= status_badge($person['status']) ?>
                 <?php if ($total !== null && !$editable): ?><p class="mt-1 text-2xl font-semibold"><?= fmt_score($total) ?></p><p class="text-xs text-slate-500"><?= e($grade) ?></p><?php endif ?>

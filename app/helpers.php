@@ -145,7 +145,7 @@ function selected(mixed $a, mixed $b): string
 
 function category_label(string $c): string
 {
-    return $c === 'empanelled' ? 'Empanelled' : 'On-role';
+    return $c === 'empanelled' ? 'Empanelled' : 'On-role (IKM Employees)';
 }
 
 function status_badge(string $status): string

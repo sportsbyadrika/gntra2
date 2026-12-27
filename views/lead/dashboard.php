@@ -1,7 +1,7 @@
 <?php
 $groups = [
     'empanelled' => ['Empanelled Staff: Performance evaluation', 'text-amber-800'],
-    'on_role'    => ['On-role Staff: Part evaluation, not for any promotion', 'text-emerald-800'],
+    'on_role'    => ['On-role Staff (IKM Employees): Part evaluation, not for any promotion', 'text-emerald-800'],
 ];
 $lastDate = setting('last_date');
 $late = $lastDate !== '' && $lastDate < date('Y-m-d');
@@ -22,7 +22,7 @@ $confirmText = 'Once submitted, an assessment cannot be edited. Please check all
     <input type="hidden" name="status" value="<?= e($filters['status']) ?>">
     <input class="field field-sm w-full sm:w-52" type="search" name="q" placeholder="Search name or ID..." aria-label="Search name or ID" value="<?= e($filters['q']) ?>">
     <select class="field field-sm w-auto" name="module" aria-label="Module"><option value="">All modules</option><?php foreach ($modules as $m): ?><option value="<?= $m['id'] ?>"<?= selected($m['id'], $filters['module']) ?>><?= e($m['name']) ?></option><?php endforeach ?></select>
-    <select class="field field-sm w-auto" name="category" aria-label="Category"><option value="">All categories</option><option value="empanelled"<?= selected('empanelled', $filters['category']) ?>>Empanelled</option><option value="on_role"<?= selected('on_role', $filters['category']) ?>>On-role</option></select>
+    <select class="field field-sm w-auto" name="category" aria-label="Category"><option value="">All categories</option><option value="empanelled"<?= selected('empanelled', $filters['category']) ?>>Empanelled</option><option value="on_role"<?= selected('on_role', $filters['category']) ?>><?= category_label('on_role') ?></option></select>
     <select class="field field-sm w-auto" name="role" aria-label="Role"><option value="">All roles</option><?php foreach ($roles as $r): ?><option value="<?= e($r['code']) ?>"<?= selected($r['code'], $filters['role']) ?>><?= e($r['label']) ?></option><?php endforeach ?></select>
     <button class="btn btn-light btn-sm">Search</button>
     <?php if (array_filter($filters)): ?><a class="btn btn-light btn-sm" href="<?= e(url('/dashboard')) ?>">Clear</a><?php endif ?>

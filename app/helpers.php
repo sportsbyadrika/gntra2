@@ -185,6 +185,7 @@ function icon(string $name, string $class = 'h-4 w-4'): string
         'info'     => '<circle cx="12" cy="12" r="9"/><path d="M12 11v5M12 8h.01"/>',
         'check'    => '<path d="M5 13l4 4L19 7"/>',
         'download' => '<path d="M12 3v12M7 11l5 5 5-5M4 21h16"/>',
+        'upload'   => '<path d="M12 16V4M7 9l5-5 5 5M4 21h16"/>',
         'down'     => '<path d="M6 9l6 6 6-6"/>',
         'left'     => '<path d="M15 6l-6 6 6 6"/>',
         'right'    => '<path d="M9 6l6 6-6 6"/>',

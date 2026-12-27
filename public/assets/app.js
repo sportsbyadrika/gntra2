@@ -62,6 +62,20 @@
     });
   });
 
+  // ---------- list of temporary passwords: saved from the page, never stored on the server
+  const issued = $('[data-download-issued]');
+  if (issued) {
+    issued.addEventListener('click', () => {
+      const safe = (t) => '"' + (/^[=+\-@]/.test(t) ? "'" + t : t).replace(/"/g, '""') + '"';
+      const lines = $$('[data-issued] tr').map((r) => $$('th,td', r).map((c) => safe(c.textContent.trim())).join(','));
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(new Blob(['\uFEFF' + lines.join('\r\n')], { type: 'text/csv' }));
+      link.download = 'team-lead-logins.csv';
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 1000);
+    });
+  }
+
   // ---------- personnel form
   const person = $('[data-person-form]');
   if (person) {

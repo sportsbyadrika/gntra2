@@ -32,7 +32,7 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 
 ## Daily use
 
-1. Admin adds a team lead and sends the temporary password privately. It is shown only once.
+1. Admin adds a team lead, or uploads many at once from a CSV file (*Team leads* > *Upload CSV*, with the columns Name, Email, Mobile). Send each temporary password privately. They are shown only once.
 2. The team lead sets a new password, then adds a module, sub-modules with leads, and personnel.
 3. Each answer is saved at once. **Pending** means nothing is saved, **Ongoing** means something is saved, **Submitted** means locked.
 4. If a mistake is found after submission, the admin can reopen that assessment and must give a reason.

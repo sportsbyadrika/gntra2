@@ -46,7 +46,7 @@ final class Admin
 
     public static function users(): void
     {
-        $issued = $_SESSION['issued'] ?? null;
+        $issued = $_SESSION['issued'] ?? [];
         unset($_SESSION['issued']);
         View::show('admin/users', [
             'title'  => 'Team leads',
@@ -72,13 +72,151 @@ final class Admin
     private static function readUser(): array
     {
         $v = ['name' => input('name', 120), 'email' => mb_strtolower(input('email', 190)), 'mobile' => input('mobile', 20)];
-        $error = match (true) {
+        return [$v, self::userProblem($v)];
+    }
+
+    private static function userProblem(array $v): string
+    {
+        return match (true) {
             $v['name'] === '' => 'Enter the name.',
-            !filter_var($v['email'], FILTER_VALIDATE_EMAIL) => 'Enter a valid email.',
+            mb_strlen($v['name']) > 120 => 'The name is too long.',
+            mb_strlen($v['email']) > 190 || !filter_var($v['email'], FILTER_VALIDATE_EMAIL) => 'Enter a valid email.',
             $v['mobile'] !== '' && !preg_match('/^\+?[0-9 ]{8,16}$/', $v['mobile']) => 'Enter a valid mobile number, or leave it empty.',
             default => '',
         };
-        return [$v, $error];
+    }
+
+    // ---------------------------------------------------------------- team leads from a CSV file
+
+    private const IMPORT_ROWS = 200;
+    private const IMPORT_BYTES = 200 * 1024;
+
+    /** @param string[] $errors */
+    private static function importPage(array $errors = []): void
+    {
+        if ($errors) {
+            http_response_code(422);
+        }
+        View::show('admin/import', ['title' => 'Upload team leads', 'nav' => 'users', 'errors' => $errors, 'limit' => self::IMPORT_ROWS]);
+    }
+
+    public static function importForm(): void
+    {
+        self::importPage();
+    }
+
+    public static function importSample(): void
+    {
+        self::csv('team-leads-sample', ['Name', 'Email', 'Mobile'], [['Example Name One', 'lead.one@example.com', '9000000001'], ['Example Name Two', 'lead.two@example.com', '']]);
+    }
+
+    /**
+     * Reads the uploaded file.
+     * @return array{0: array<int, array>, 1: string[]} rows by line number, and problems
+     */
+    private static function readImport(): array
+    {
+        $file = $_FILES['file'] ?? null;
+        if (!is_array($file) || !is_string($file['tmp_name'] ?? null) || $file['error'] === UPLOAD_ERR_NO_FILE) {
+            return [[], ['Choose a CSV file.']];
+        }
+        if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name']) || $file['size'] > self::IMPORT_BYTES) {
+            return [[], ['The file could not be uploaded. It must be smaller than 200 KB.']];
+        }
+        $text = (string) file_get_contents($file['tmp_name']);
+        if (str_starts_with($text, "PK")) {
+            return [[], ['This is an Excel file. In Excel, choose Save As and select "CSV UTF-8 (Comma delimited)".']];
+        }
+        $text = preg_replace('/^\xEF\xBB\xBF/', '', $text);
+        if (!mb_check_encoding($text, 'UTF-8') || str_contains($text, "\0")) {
+            return [[], ['The file has characters that cannot be read. Save it as "CSV UTF-8 (Comma delimited)".']];
+        }
+
+        $text = str_replace(["\r\n", "\r"], "\n", $text);
+        $first = strtok($text, "\n") ?: '';
+        $separator = ',';
+        foreach ([';', "\t"] as $s) {
+            $separator = substr_count($first, $s) > substr_count($first, $separator) ? $s : $separator;
+        }
+        $handle = fopen('php://temp', 'r+');
+        fwrite($handle, $text);
+        rewind($handle);
+
+        $names = ['name' => 'name', 'team lead' => 'name', 'team lead name' => 'name', 'email' => 'email', 'email id' => 'email', 'e-mail' => 'email', 'mobile' => 'mobile', 'mobile number' => 'mobile', 'phone' => 'mobile'];
+        $columns = [];
+        foreach (fgetcsv($handle, null, $separator, '"', '') ?: [] as $i => $title) {
+            $key = $names[mb_strtolower(trim((string) $title))] ?? null;
+            if ($key !== null) {
+                $columns[$key] ??= $i;
+            }
+        }
+        if (!isset($columns['name'], $columns['email'])) {
+            return [[], ['The first row must have the column titles Name, Email and Mobile.']];
+        }
+
+        $rows = [];
+        for ($line = 2; ($cells = fgetcsv($handle, null, $separator, '"', '')) !== false; $line++) {
+            $cell = static fn (string $k) => trim((string) ($cells[$columns[$k] ?? -1] ?? ''));
+            $row = ['name' => $cell('name'), 'email' => mb_strtolower($cell('email')), 'mobile' => str_replace('-', ' ', $cell('mobile'))];
+            if (implode('', $row) !== '') {
+                $rows[$line] = $row;
+            }
+        }
+        return match (true) {
+            !$rows => [[], ['The file has no team leads below the column titles.']],
+            count($rows) > self::IMPORT_ROWS => [[], ['The file has more than ' . self::IMPORT_ROWS . ' team leads. Split it into smaller files.']],
+            default => [$rows, []],
+        };
+    }
+
+    /** Adds every new team lead, or none at all if any row has a mistake. */
+    public static function importUsers(): void
+    {
+        [$rows, $errors] = self::readImport();
+        $seen = [];
+        foreach ($rows as $line => $row) {
+            $problem = self::userProblem($row);
+            if ($problem === '' && isset($seen[$row['email']])) {
+                $problem = "The email is the same as in row {$seen[$row['email']]}.";
+            }
+            $seen[$row['email']] ??= $line;
+            if ($problem !== '') {
+                $errors[] = "Row $line" . ($row['name'] !== '' ? " ({$row['name']})" : '') . ": $problem";
+            }
+        }
+        if ($errors) {
+            self::importPage($errors);
+            return;
+        }
+
+        $existing = array_map('mb_strtolower', array_column(Db::all('SELECT email FROM users'), 'email'));
+        $new = array_filter($rows, static fn ($r) => !in_array($r['email'], $existing, true));
+        $skipped = array_column(array_diff_key($rows, $new), 'email');
+        $issued = [];
+        try {
+            Db::transaction(static function () use ($new, &$issued): void {
+                foreach ($new as $r) {
+                    $password = Auth::temporaryPassword();
+                    Db::run("INSERT INTO users (role, name, email, mobile, password_hash) VALUES ('lead',?,?,?,?)", [$r['name'], $r['email'], $r['mobile'], password_hash($password, PASSWORD_DEFAULT)]);
+                    $issued[] = ['name' => $r['name'], 'email' => $r['email'], 'password' => $password];
+                }
+                audit('users_imported', count($issued) . ' team leads added');
+            });
+        } catch (\PDOException $x) {
+            if (!Db::isDuplicate($x)) {
+                throw $x;
+            }
+            self::importPage(['Two of the emails are treated as the same address. Nothing was added. Please check the file.']);
+            return;
+        }
+        if ($issued) {
+            $_SESSION['issued'] = $issued;
+            flash('success', count($issued) . (count($issued) === 1 ? ' team lead has' : ' team leads have') . ' been added.');
+        }
+        if ($skipped) {
+            flash('info', 'Already in the system, not changed: ' . implode(', ', $skipped) . '.');
+        }
+        redirect('/admin/users');
     }
 
     public static function newUser(): void
@@ -94,7 +232,7 @@ final class Admin
             try {
                 Db::run("INSERT INTO users (role, name, email, mobile, password_hash) VALUES ('lead',?,?,?,?)", [...array_values($v), password_hash($password, PASSWORD_DEFAULT)]);
                 audit('user_created', 'User ID ' . Db::lastId());
-                $_SESSION['issued'] = ['name' => $v['name'], 'email' => $v['email'], 'password' => $password];
+                $_SESSION['issued'] = [['name' => $v['name'], 'email' => $v['email'], 'password' => $password]];
                 redirect('/admin/users');
             } catch (\PDOException $x) {
                 if (!Db::isDuplicate($x)) {
@@ -143,7 +281,7 @@ final class Admin
         Auth::setPassword($id, $password, true);
         Db::run('DELETE FROM login_attempts WHERE email = ?', [$user['email']]);
         audit('password_reset', "User ID $id");
-        $_SESSION['issued'] = ['name' => $user['name'], 'email' => $user['email'], 'password' => $password];
+        $_SESSION['issued'] = [['name' => $user['name'], 'email' => $user['email'], 'password' => $password]];
         redirect('/admin/users');
     }
 

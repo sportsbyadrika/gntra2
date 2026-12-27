@@ -1,13 +1,32 @@
 <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
     <h1 class="text-lg font-semibold">Team leads</h1>
-    <a class="btn btn-primary" href="<?= e(url('/admin/users/new')) ?>"><?= icon('plus') ?>Add team lead</a>
+    <div class="flex flex-wrap gap-2">
+        <a class="btn btn-light" href="<?= e(url('/admin/users/import')) ?>"><?= icon('upload') ?>Upload CSV</a>
+        <a class="btn btn-primary" href="<?= e(url('/admin/users/new')) ?>"><?= icon('plus') ?>Add team lead</a>
+    </div>
 </div>
-<?php if ($issued): ?>
+<?php if (count($issued) === 1): $one = $issued[0]; ?>
     <section class="mb-4 rounded-lg border border-emerald-300 bg-emerald-50 p-4 text-sm text-emerald-900">
-        <h2 class="font-semibold">Login details for <?= e($issued['name']) ?></h2>
-        <p class="mt-1">Email: <strong><?= e($issued['email']) ?></strong></p>
-        <p>Temporary password: <code class="rounded bg-white px-2 py-0.5 text-base font-semibold"><?= e($issued['password']) ?></code></p>
+        <h2 class="font-semibold">Login details for <?= e($one['name']) ?></h2>
+        <p class="mt-1">Email: <strong><?= e($one['email']) ?></strong></p>
+        <p>Temporary password: <code class="rounded bg-white px-2 py-0.5 text-base font-semibold"><?= e($one['password']) ?></code></p>
         <p class="mt-2">Copy it now. It is shown only once. The team lead must change it at the first sign-in.</p>
+    </section>
+<?php elseif ($issued): ?>
+    <section class="mb-4 overflow-hidden rounded-lg border border-emerald-300 bg-emerald-50 text-sm text-emerald-900">
+        <div class="flex flex-wrap items-center gap-3 p-4">
+            <div class="min-w-0 flex-1 basis-64">
+                <h2 class="font-semibold">Login details for <?= count($issued) ?> team leads</h2>
+                <p class="mt-1">Download or copy them now. They are shown only once. Send each password privately to that person, and delete the file afterwards.</p>
+            </div>
+            <button type="button" class="btn btn-primary" data-download-issued><?= icon('download') ?>Download list</button>
+        </div>
+        <div class="bg-white text-slate-800">
+            <table class="list-table" data-issued>
+                <thead><tr><th>Name</th><th>Email</th><th>Temporary password</th></tr></thead>
+                <tbody><?php foreach ($issued as $i): ?><tr><td data-label="Name"><?= e($i['name']) ?></td><td data-label="Email" class="break-all"><?= e($i['email']) ?></td><td data-label="Password"><code class="font-semibold"><?= e($i['password']) ?></code></td></tr><?php endforeach ?></tbody>
+            </table>
+        </div>
     </section>
 <?php endif ?>
 <section class="card overflow-hidden">

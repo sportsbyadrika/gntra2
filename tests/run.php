@@ -65,6 +65,17 @@ final class Browser
         return $this;
     }
 
+    public function upload(string $path, string $csv): self
+    {
+        $c = curl_init($this->base . $path);
+        curl_setopt_array($c, [CURLOPT_RETURNTRANSFER => true, CURLOPT_COOKIEFILE => $this->jar, CURLOPT_COOKIEJAR => $this->jar,
+            CURLOPT_POSTFIELDS => ['_csrf' => $this->token, 'file' => new CURLStringFile($csv, 'leads.csv', 'text/csv')]]);
+        $this->body = (string) curl_exec($c);
+        $this->status = curl_getinfo($c, CURLINFO_RESPONSE_CODE);
+        curl_close($c);
+        return $this;
+    }
+
     public function get(string $path): self
     {
         return $this->request('GET', $path);
@@ -273,6 +284,26 @@ $admin->get("/admin/personnel/$p")->post("/admin/personnel/$p/reopen", ['reason'
 check('admin can reopen, and it is logged', $status($p) === 'ongoing' && str_contains((string) Db::value("SELECT detail FROM audit_logs WHERE action = 'assessment_reopened'"), 'Wrong score entered'));
 check('lead can edit after reopening', $answer($a, $p, 4, '1')->status === 200);
 check('score 1 for integrity is flagged', $admin->get('/admin')->has('Scored 1 for integrity'));
+
+echo "Upload of team leads\n";
+$total = static fn () => (int) Db::value("SELECT COUNT(*) FROM users");
+$before = $total();
+$up = static fn (string $csv) => $admin->get('/admin/users/import')->upload('/admin/users/import', $csv);
+check('sample file downloads', str_contains($admin->get('/admin/users/import/sample')->body, 'Name,Email,Mobile'));
+check('a mistake in one row adds nobody', $up("Name,Email,Mobile\nGood One,good@example.test,9000000001\nBad One,not-an-email,\n")->status === 422 && $admin->has('Row 3 (Bad One): Enter a valid email.') && $total() === $before);
+check('repeated email in the file is refused', $up("Name,Email\nA,same@example.test\nB,SAME@example.test\n")->status === 422 && $admin->has('same as in row 2') && $total() === $before);
+check('wrong titles, Excel file, empty file and wrong encoding are explained', $up("a,b\n1,2")->has('column titles') && $up("PK\x03\x04xx")->has('This is an Excel file') && $up('')->status === 422 && $up("Name,Email\nJos\xE9,j@example.test")->has('CSV UTF-8') && $total() === $before);
+$up("\xEF\xBB\xBFEmail;Name;Mobile Number\r\ncsv1@example.test;\"Nair, Anu <b>\";+91 90000-00001\r\n;;\r\ncsv2@example.test;മീര;\r\nALPHA@example.test;Lead Alpha;\r\n");
+check('good file adds new leads in any column order', $admin->status === 303 && $total() === $before + 2 && Db::value("SELECT name FROM users WHERE email = 'csv1@example.test'") === 'Nair, Anu <b>' && Db::value("SELECT name FROM users WHERE email = 'csv2@example.test'") === 'മീര', [$admin->status, $total()]);
+$admin->get('/admin/users');
+preg_match_all('/<code[^>]*>([^<]+)<\/code>/', $admin->body, $codes);
+check('existing lead skipped, passwords shown once and escaped', count($codes[1]) === 2 && $admin->has('not changed: alpha@example.test') && !str_contains($admin->body, 'Anu <b>') && !$admin->get('/admin/users')->has($codes[1][0]));
+$c = new Browser($base);
+$c->get('/login')->post('/login', ['email' => 'csv2@example.test', 'password' => $codes[1][1]])->follow();
+check('uploaded lead can sign in and must change the password', str_ends_with($c->follow()->location, '/password'), $c->location);
+check('team lead cannot upload', $a->get('/admin/users/import')->status === 404);
+Db::run("DELETE l FROM audit_logs l JOIN users u ON u.id = l.user_id WHERE u.email LIKE 'csv%'");
+Db::run("DELETE FROM users WHERE email LIKE 'csv%'");
 
 $admin->get("/admin/users/$bId/edit")->post("/admin/users/$bId", ['name' => 'Lead Beta', 'email' => 'beta@example.test']);
 check('deactivated lead is signed out at once', str_ends_with($b->get('/modules')->location, '/login'));

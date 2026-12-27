@@ -1,0 +1,15 @@
+---
+# Runs when you press "Deploy HEAD Commit" in cPanel > Git Version Control.
+# Copies only what the website needs. config/config.php and the logs on the
+# server are never replaced or removed.
+deployment:
+  tasks:
+    - export DEPLOYPATH=/home/shooting/public_html/gntra.com
+    - /bin/mkdir -p $DEPLOYPATH/config $DEPLOYPATH/storage/logs
+    - /bin/cp -f .htaccess $DEPLOYPATH/
+    - /bin/cp -Rf app $DEPLOYPATH/
+    - /bin/cp -Rf views $DEPLOYPATH/
+    - /bin/cp -Rf public $DEPLOYPATH/
+    - /bin/cp -f config/config.example.php $DEPLOYPATH/config/
+    - /bin/chmod 755 $DEPLOYPATH/storage $DEPLOYPATH/storage/logs
+    - test ! -f $DEPLOYPATH/config/config.php || /bin/chmod 600 $DEPLOYPATH/config/config.php

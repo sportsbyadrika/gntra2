@@ -14,16 +14,16 @@ A web application for team leads to record confidential performance assessments,
 
 ## Install on cPanel
 
-1. **Subdomain:** in *Domains*, create one, for example `evaluation.yourdomain.com`. Note its document root folder.
+1. **Subdomain:** in *Domains*, create one, for example `evaluation.yourdomain.com` (or use an existing domain with an empty folder). Note its document root folder.
 2. **SSL:** in *SSL/TLS Status*, run AutoSSL and wait until the subdomain shows a valid certificate.
 3. **PHP version:** in *MultiPHP Manager*, choose PHP 8.1 or later for the subdomain.
 4. **Database:** in *MySQL Databases*, create a database and a user with a strong password, and give the user *All Privileges* on that database.
 5. **Tables and questions:** open *phpMyAdmin*, select the new database, choose *Import*, and import `database/install.sql`.
 6. **Files:** put the project files in the document root, in one of these ways:
-   - *Git Version Control* > *Create*, with this repository's address and the document root as the path (the folder must be empty).
+   - *Git Version Control* > *Create*, with this repository's address and `/home/shooting/repositories/gntra2` as the path. Then *Manage* > *Pull or Deploy* > *Deploy HEAD Commit*. The file `.cpanel.yml` copies the site to `/home/shooting/public_html/gntra.com`. Change the path there if the site moves.
    - Download the repository as a ZIP from GitHub, upload it in *File Manager*, and extract it. Move the contents so that `.htaccess`, `app` and `public` are directly inside the document root. Turn on *Show Hidden Files* to see `.htaccess`.
 7. **Better, if your hosting allows it:** set the document root of the subdomain to the project's `public` folder. If not, the main `.htaccess` already blocks every other folder.
-8. **Configuration:** in *File Manager*, copy `config/config.example.php` to `config/config.php`. Fill in the database details, and type a long random text (20 characters or more) as `setup_key`. Set the file permission to 600.
+8. **Configuration:** in *File Manager*, copy `config/config.example.php` to `config/config.php` in the website folder (not in the repository folder). Fill in the database details, and type a long random text (20 characters or more) as `setup_key`. Set the file permission to 600.
 9. **First admin:** open `https://evaluation.yourdomain.com/setup`, enter the setup key and create your account. The page then stops working. Empty `setup_key` in `config.php` afterwards.
 10. **Settings:** sign in, open *Settings*, and enter your name, designation and contact (they appear in the login disclaimer), the assessment period and the last date.
 11. **Check:** open `https://evaluation.yourdomain.com/config/config.php`. It must show "Page not found".
@@ -46,7 +46,7 @@ Total = points ÷ (5 × questions scored, leaving out NA) × 100. Grades: A+ fro
 
 ## Update
 
-Update the files (*Git Version Control* > *Manage* > *Pull or Deploy*, or upload again). Do not replace `config/config.php`. If the questions changed, import `database/install.sql` again. It never changes staff data.
+Update the files (*Git Version Control* > *Manage* > *Pull or Deploy*: first *Update from Remote*, then *Deploy HEAD Commit*). Deployment never touches `config/config.php`. If you upload a ZIP instead, do not replace that file. If the questions changed, import `database/install.sql` again. It never changes staff data.
 
 If the repository is private, cPanel needs an SSH deploy key to pull from GitHub. Uploading the ZIP works without one.
 

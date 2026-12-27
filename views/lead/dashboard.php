@@ -79,9 +79,12 @@ $confirmText = 'Once submitted, an assessment cannot be edited. Please check all
                         <td data-label="Updated" class="whitespace-nowrap text-xs text-slate-500"><?= fmt_time($p['updated_at']) ?: 'Not started' ?></td>
                         <td data-label="Actions">
                             <?php if ($done): ?>
-                                <div class="flex flex-wrap items-center gap-2 lg:justify-end">
+                                <div class="flex flex-wrap items-center gap-2 lg:flex-nowrap lg:justify-end">
                                     <span class="flex max-w-[15rem] items-start gap-1.5 text-xs text-slate-600"><?= icon('lock', 'mt-0.5 h-3.5 w-3.5') ?>Submitted on <?= fmt_time($p['submitted_at']) ?>. This assessment can no longer be edited.</span>
+                                    <span class="flex gap-2">
                                     <a class="btn btn-light btn-sm" href="<?= e(url("/personnel/{$p['id']}/assessment")) ?>"><?= icon('eye') ?>View</a>
+                                    <a class="btn btn-light btn-sm" href="<?= e(url("/personnel/{$p['id']}/report")) ?>" target="_blank" rel="noopener" aria-label="Printable report of <?= e($p['name']) ?> (opens in a new tab)"><?= icon('print') ?>Report</a>
+                                    </span>
                                 </div>
                             <?php else: ?>
                                 <div class="flex flex-wrap items-center gap-2 lg:justify-end">

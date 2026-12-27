@@ -35,7 +35,8 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 1. Admin adds a team lead, or uploads many at once from a CSV file (*Team leads* > *Upload CSV*, with the columns Name, Email, Mobile). Send each temporary password privately. They are shown only once.
 2. The team lead sets a new password, then adds a module, sub-modules with leads, and personnel.
 3. Each answer is saved at once. **Pending** means nothing is saved, **Ongoing** means something is saved, **Submitted** means locked.
-4. If a mistake is found after submission, the admin can reopen that assessment and must give a reason.
+4. After submission, *Report* opens a printable page of that person in a new tab, with all scores, remarks and the submission time. Use Print, then *Save as PDF*, to keep a copy. The admin's report also includes the Deputy Director review.
+5. If a mistake is found after submission, the admin can reopen that assessment and must give a reason.
 
 | Category | Roles allowed |
 | --- | --- |

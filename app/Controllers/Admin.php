@@ -8,6 +8,7 @@ use App\Auth;
 use App\Db;
 use App\HttpError;
 use App\People;
+use App\Report;
 use App\Scoring;
 use App\View;
 
@@ -315,6 +316,11 @@ final class Admin
     public static function assessment(int $id): void
     {
         self::showAssessment($id);
+    }
+
+    public static function report(int $id): void
+    {
+        Report::show(People::get($id, null), true);
     }
 
     private static function showAssessment(int $id, string $error = '', array $old = []): void

@@ -55,6 +55,10 @@
     });
   }
 
+  // ---------- printable report
+  const print = $('[data-print]');
+  if (print) print.addEventListener('click', () => window.print());
+
   // ---------- filters submit when a list is changed
   $$('[data-auto-submit]').forEach((form) => {
     form.addEventListener('change', (e) => {

@@ -246,6 +246,15 @@ check('submitted record keeps the old wording', $a->get("/personnel/$p/assessmen
 Db::run('UPDATE questions SET text_en = ? WHERE role_id = 1 AND number = 1', [$old]);
 check('entered text is escaped', !str_contains($a->body, '<script>alert(1)'));
 
+echo "Printable report\n";
+$a->get("/personnel/$p/report");
+$parts = ['software empanelled', '88.0', 'A Very good', '48 of 60', '40 of 40', 'Ticket T-100', 'Continue the engagement', 'Sub Lead One', 'Lead Alpha', fmt_time(Db::value('SELECT submitted_at FROM assessments WHERE personnel_id = ?', [$p]))];
+check('report has name, scores, remarks and submission time', $a->status === 200 && !array_filter($parts, static fn ($x) => !$a->has($x)), $a->status);
+check('report has all 20 questions in both languages', !array_filter($file['roles'][0]['questions'], static fn ($q) => !$a->has($q['text_en']) || !$a->has($q['text_ml'])));
+check('entered text is escaped in the report', !str_contains($a->body, '<script>alert(1)'));
+check('no report before submission', $a->get('/personnel/' . $people['data on_role'] . '/report')->status === 422);
+check('another lead cannot open it', $b->get("/personnel/$p/report")->status === 404 && $b->get("/admin/personnel/$p/report")->status === 404);
+
 $q = $people['data on_role'];
 for ($n = 1; $n <= 20; $n++) {
     $answer($a, $q, $n, '3');
@@ -276,6 +285,10 @@ $bad = static function (array $v) use ($admin, $p): int { return $admin->post("/
 $admin->get("/admin/personnel/$p");
 check('final score needs a reason and must be 0 to 100', $bad(['final_score' => '80']) === 422 && $bad(['final_score' => '101', 'review_reason' => 'x']) === 422);
 check('review saved, original kept', $bad(['final_score' => '80.5', 'review_reason' => 'Evened out', 'discussed_on' => date('Y-m-d')]) === 303 && Db::value('SELECT total FROM assessments WHERE personnel_id = ?', [$p]) === '88.0' && $admin->follow()->has('80.5'));
+$admin->get("/admin/personnel/$p/report");
+check('admin report includes the review, team lead report does not', $admin->has('80.5') && $admin->has('Evened out') && !$a->get("/personnel/$p/report")->has('Evened out'));
+check('on-role report says it is a part evaluation', $a->get("/personnel/$q/report")->has('Part evaluation, not for any promotion') && $a->has('60.0'));
+$a->get('/dashboard');
 Db::run('UPDATE personnel SET name = ? WHERE id = ?', ['=1+1', $q]);
 $csv = $admin->get('/admin/export-all');
 check('CSV opens in Excel and blocks formulas', str_starts_with($csv->body, "\xEF\xBB\xBF") && str_contains($csv->body, "'=1+1") && str_contains($csv->body, '80.5'));

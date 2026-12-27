@@ -8,6 +8,7 @@ use App\Auth;
 use App\Db;
 use App\HttpError;
 use App\People;
+use App\Report;
 use App\Scoring;
 use App\View;
 
@@ -355,6 +356,11 @@ final class Lead
             flash('error', $person['name'] . ': ' . $x->getMessage());
         }
         redirect('/dashboard');
+    }
+
+    public static function report(int $id): void
+    {
+        Report::show(People::get($id, self::uid()), false);
     }
 
     public static function submitCompleted(): void

@@ -39,6 +39,7 @@ final class Kernel
         ['POST', '/personnel/{id}/assessment/answer',   [Lead::class, 'saveAnswer'],       'lead'],
         ['POST', '/personnel/{id}/assessment/remark',   [Lead::class, 'saveRemark'],       'lead'],
         ['POST', '/personnel/{id}/submit',              [Lead::class, 'submit'],           'lead'],
+        ['GET',  '/personnel/{id}/report',              [Lead::class, 'report'],           'lead'],
         ['POST', '/submit-completed',                   [Lead::class, 'submitCompleted'],  'lead'],
 
         ['GET',  '/admin',                              [Admin::class, 'dashboard'],       'admin'],
@@ -54,6 +55,7 @@ final class Kernel
         ['GET',  '/admin/personnel',                    [Admin::class, 'personnel'],       'admin'],
         ['GET',  '/admin/personnel/export',             [Admin::class, 'exportList'],      'admin'],
         ['GET',  '/admin/personnel/{id}',               [Admin::class, 'assessment'],      'admin'],
+        ['GET',  '/admin/personnel/{id}/report',        [Admin::class, 'report'],          'admin'],
         ['POST', '/admin/personnel/{id}/review',        [Admin::class, 'review'],          'admin'],
         ['POST', '/admin/personnel/{id}/reopen',        [Admin::class, 'reopen'],          'admin'],
         ['GET',  '/admin/settings',                     [Admin::class, 'settings'],        'admin'],

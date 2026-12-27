@@ -35,6 +35,7 @@ $onRole = $person['category'] === 'on_role';
 
     <?php if ($submitted): ?>
         <div class="mb-4 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><?= icon('lock', 'mt-0.5 h-4 w-4') ?>Submitted on <?= fmt_time($person['submitted_at']) ?>. This assessment can no longer be edited<?= $admin ? ' by the team lead' : '' ?>.</div>
+        <p class="mb-4"><a class="btn btn-primary" href="<?= e(url(($admin ? '/admin' : '') . "/personnel/{$person['id']}/report")) ?>" target="_blank" rel="noopener"><?= icon('print') ?>Printable report<span class="sr-only"> (opens in a new tab)</span></a></p>
     <?php elseif (!$editable): ?>
         <div class="notice-info mb-4">The team lead has not submitted this assessment yet. The scores below may still change.</div>
     <?php endif ?>

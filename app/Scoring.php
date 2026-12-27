@@ -10,6 +10,16 @@ final class Scoring
 
     public const POINTS = [5 => 'Outstanding', 4 => 'Very good', 3 => 'Good', 2 => 'Needs improvement', 1 => 'Unsatisfactory'];
 
+    /** Labels shown inside the answer buttons: English, Malayalam. */
+    public const BUTTONS = [
+        '1'  => ['Unsatisfactory', 'തൃപ്തികരമല്ല'],
+        '2'  => ['Needs improvement', 'മെച്ചപ്പെടണം'],
+        '3'  => ['Good', 'നല്ലത്'],
+        '4'  => ['Very good', 'വളരെ നല്ലത്'],
+        '5'  => ['Outstanding', 'ഏറ്റവും മികച്ചത്'],
+        'NA' => ['Not applicable', 'ബാധകമല്ല'],
+    ];
+
     public const RECOMMENDATIONS = [
         'empanelled' => ['Continue the engagement', 'Improvement plan with review in 3 months', 'Ask the agency for a replacement'],
         'on_role'    => ['Continue in the present role', 'Training needed', 'Improvement plan with review in 3 months'],

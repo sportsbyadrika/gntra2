@@ -52,10 +52,15 @@
   .notice-info { @apply rounded-lg border border-blue-200 bg-blue-50 px-4 py-3 text-sm text-slate-700; }
   .dialog { @apply w-[calc(100%-2rem)] max-w-md rounded-xl border border-slate-200 bg-white p-5 shadow-xl backdrop:bg-slate-900/40; }
 
+  .scores { @apply clear-both grid grid-cols-3 gap-2 pt-3 sm:grid-cols-6; }
   .score { @apply relative; }
   .score input { @apply absolute inset-0 h-full w-full cursor-pointer opacity-0; }
-  .score span { @apply flex h-11 w-12 items-center justify-center rounded-md border border-slate-300 bg-white text-sm font-semibold text-slate-700; }
-  .score:hover span { @apply border-blue-400; }
+  .score > span { @apply flex h-full flex-col items-center rounded-md border border-slate-300 bg-white px-1 py-2 text-center text-slate-700; }
+  .score b { @apply text-base font-semibold leading-tight; }
+  .score small { @apply mt-1 text-xs font-medium leading-tight; }
+  .score small[lang] { @apply font-normal text-slate-600; }
+  .score input:checked + span small[lang] { @apply text-white; }
+  .score:hover > span { @apply border-blue-400; }
   .score input:checked + span { @apply border-blue-600 bg-blue-600 text-white; }
   .score input:focus-visible + span { @apply outline outline-2 outline-offset-2 outline-blue-600; }
 

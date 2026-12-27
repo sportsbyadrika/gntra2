@@ -43,7 +43,8 @@ $onRole = $person['category'] === 'on_role';
     <?php if ($editable): ?>
         <section class="notice-info mb-4">
             <p class="font-semibold">How to score</p>
-            <p class="mt-1"><?php foreach (Scoring::POINTS as $n => $label): ?><span class="mr-3 inline-block"><strong><?= $n ?></strong> <?= $label ?></span><?php endforeach ?><span class="inline-block"><strong>NA</strong> Not applicable (left out of the total)</span></p>
+            <p class="mt-1">Choose one answer for each question. <strong>1</strong> is the lowest score and <strong>5</strong> is the highest. <strong>NA</strong> is left out of the total.</p>
+            <p class="mt-1" lang="ml">ഓരോ ചോദ്യത്തിനും ഒരു ഉത്തരം തിരഞ്ഞെടുക്കുക. <strong>1</strong> ഏറ്റവും കുറഞ്ഞ സ്കോറും <strong>5</strong> ഏറ്റവും ഉയർന്ന സ്കോറുമാണ്. <strong>NA</strong> ആകെ സ്കോറിൽ ഉൾപ്പെടില്ല.</p>
             <ul class="mt-2 list-disc space-y-1 pl-5">
                 <li>Do not reduce the score for sanctioned leave, including medical and maternity leave.</li>
                 <li>Judge the whole period, not only the last month.</li>
@@ -63,9 +64,9 @@ $onRole = $person['category'] === 'on_role';
                         <span class="mt-1 block text-slate-600" lang="ml"><strong class="font-semibold"><?= e($q['title_ml']) ?>:</strong> <?= e($q['text_ml']) ?></span>
                     </legend>
                     <?php if ($editable): ?>
-                        <div class="clear-both flex flex-wrap gap-2 pt-3">
-                            <?php foreach (['1', '2', '3', '4', '5', 'NA'] as $o): ?>
-                                <label class="score"><input type="radio" name="q<?= $n ?>" value="<?= $o ?>" data-question="<?= $n ?>"<?= (string) $value === $o ? ' checked' : '' ?>><span title="<?= $o === 'NA' ? 'Not applicable' : Scoring::POINTS[(int) $o] ?>"><?= $o ?></span></label>
+                        <div class="scores">
+                            <?php foreach (Scoring::BUTTONS as $o => [$en, $ml]): $o = (string) $o; ?>
+                                <label class="score"><input type="radio" name="q<?= $n ?>" value="<?= $o ?>" data-question="<?= $n ?>"<?= (string) $value === $o ? ' checked' : '' ?>><span><b><?= $o ?></b><small><?= $en ?></small><small lang="ml"><?= $ml ?></small></span></label>
                             <?php endforeach ?>
                         </div>
                         <?php if ($n === 4): ?><p class="notice-error mt-3 <?= $value === 1 ? '' : 'hidden' ?>" data-integrity role="alert">Inform the Deputy Director at once about this score.</p><?php endif ?>

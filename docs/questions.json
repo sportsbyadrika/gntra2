@@ -1,0 +1,1018 @@
+{
+  "roles": [
+    {
+      "code": "software",
+      "tab_label": "Software",
+      "name": "Software Developer",
+      "allows_empanelled": true,
+      "allows_on_role": true,
+      "questions": [
+        {
+          "number": 1,
+          "section": "common",
+          "title_en": "Attitude and ownership",
+          "text_en": "Takes responsibility, accepts feedback and follows work through without reminders",
+          "title_ml": "മനോഭാവവും ഉത്തരവാദിത്തബോധവും",
+          "text_ml": "ഉത്തരവാദിത്തം ഏറ്റെടുക്കുന്നു, അഭിപ്രായങ്ങൾ സ്വീകരിക്കുന്നു, ഓർമ്മിപ്പിക്കാതെ തന്നെ ജോലി പൂർത്തിയാക്കുന്നു"
+        },
+        {
+          "number": 2,
+          "section": "common",
+          "title_en": "Attendance and leave",
+          "text_en": "Is regular and punctual, plans leave ahead and hands over work. Sanctioned leave is not penalised",
+          "title_ml": "ഹാജരും അവധിയും",
+          "text_ml": "കൃത്യമായും സമയത്തും ഹാജരാകുന്നു, അവധി മുൻകൂട്ടി ആസൂത്രണം ചെയ്ത് ജോലി കൈമാറുന്നു. അനുവദിച്ച അവധിയുടെ പേരിൽ പോയിന്റ് കുറയ്ക്കരുത്"
+        },
+        {
+          "number": 3,
+          "section": "common",
+          "title_en": "Teamwork and communication",
+          "text_en": "Shares information, supports colleagues and raises problems early",
+          "title_ml": "കൂട്ടായ പ്രവർത്തനവും ആശയവിനിമയവും",
+          "text_ml": "വിവരങ്ങൾ പങ്കുവയ്ക്കുന്നു, സഹപ്രവർത്തകരെ സഹായിക്കുന്നു, പ്രശ്നങ്ങൾ നേരത്തെ അറിയിക്കുന്നു"
+        },
+        {
+          "number": 4,
+          "section": "common",
+          "title_en": "Integrity and data confidentiality",
+          "text_en": "Protects citizen data, credentials and source code, and follows office rules",
+          "title_ml": "സത്യസന്ധതയും ഡാറ്റയുടെ രഹസ്യസ്വഭാവവും",
+          "text_ml": "പൗരന്മാരുടെ വിവരങ്ങൾ, പാസ്‌വേഡുകൾ, സോഴ്സ് കോഡ് എന്നിവ സംരക്ഷിക്കുന്നു, ഓഫീസ് ചട്ടങ്ങൾ പാലിക്കുന്നു"
+        },
+        {
+          "number": 5,
+          "section": "common",
+          "title_en": "Agile Scrum participation",
+          "text_en": "Contributes in stand-ups, sprint planning, reviews and retrospectives",
+          "title_ml": "എജൈൽ സ്ക്രം പങ്കാളിത്തം",
+          "text_ml": "സ്റ്റാൻഡ്-അപ്പ്, സ്പ്രിന്റ് പ്ലാനിംഗ്, റിവ്യൂ, റെട്രോസ്പെക്ടീവ് എന്നിവയിൽ സജീവമായി പങ്കെടുക്കുന്നു"
+        },
+        {
+          "number": 6,
+          "section": "common",
+          "title_en": "Meeting commitments",
+          "text_en": "Estimates realistically and completes sprint work on time",
+          "title_ml": "ഏറ്റെടുത്ത ജോലി പൂർത്തിയാക്കൽ",
+          "text_ml": "വേണ്ട സമയം യാഥാർത്ഥ്യബോധത്തോടെ കണക്കാക്കുന്നു, സ്പ്രിന്റിലെ ജോലി സമയത്ത് തീർക്കുന്നു"
+        },
+        {
+          "number": 7,
+          "section": "common",
+          "title_en": "Jira, Git and documentation",
+          "text_en": "Keeps tickets, commits and documents complete and current",
+          "title_ml": "Jira, Git, ഡോക്യുമെന്റേഷൻ",
+          "text_ml": "ടിക്കറ്റുകളും കമ്മിറ്റുകളും രേഖകളും പൂർണ്ണമായും പുതുക്കിയും സൂക്ഷിക്കുന്നു"
+        },
+        {
+          "number": 8,
+          "section": "common",
+          "title_en": "Problem solving and field support",
+          "text_en": "Finds root causes and responds quickly to live issues from local bodies",
+          "title_ml": "പ്രശ്നപരിഹാരവും ഫീൽഡ് പിന്തുണയും",
+          "text_ml": "പ്രശ്നത്തിന്റെ മൂലകാരണം കണ്ടെത്തുന്നു, തദ്ദേശ സ്ഥാപനങ്ങളിൽ നിന്നുള്ള പ്രശ്നങ്ങളോട് വേഗത്തിൽ പ്രതികരിക്കുന്നു"
+        },
+        {
+          "number": 9,
+          "section": "common",
+          "title_en": "Module domain knowledge",
+          "text_en": "Understands the rules, workflow, fees and exceptions of the assigned module",
+          "title_ml": "മൊഡ്യൂൾ വിഷയത്തിലെ അറിവ്",
+          "text_ml": "ചുമതലയുള്ള മൊഡ്യൂളിന്റെ ചട്ടങ്ങൾ, പ്രവർത്തനക്രമം, ഫീസ്, ഇളവുകളും പ്രത്യേക സാഹചര്യങ്ങളും എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 10,
+          "section": "common",
+          "title_en": "Knowledge of K-SMART",
+          "text_en": "Understands the platform, its user roles and how this module links to others",
+          "title_ml": "K-SMART സംബന്ധിച്ച അറിവ്",
+          "text_ml": "പ്ലാറ്റ്ഫോം, ഉപയോക്താക്കളുടെ ചുമതലകൾ, ഈ മൊഡ്യൂളിന് മറ്റുള്ളവയുമായുള്ള ബന്ധം എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 11,
+          "section": "common",
+          "title_en": "Local government concepts",
+          "text_en": "Understands the Panchayat Raj and Municipality Acts, office roles, file flow and citizen services as they affect the work",
+          "title_ml": "തദ്ദേശ സ്വയംഭരണ ആശയങ്ങൾ",
+          "text_ml": "ജോലിയുമായി ബന്ധപ്പെട്ട പഞ്ചായത്ത് രാജ്, മുനിസിപ്പാലിറ്റി നിയമങ്ങൾ, ഓഫീസ് ചുമതലകൾ, ഫയൽ നീക്കം, പൗരസേവനങ്ങൾ എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 12,
+          "section": "common",
+          "title_en": "Learning and initiative",
+          "text_en": "Learns new skills, suggests improvements and uses AI tools responsibly",
+          "title_ml": "പഠനവും മുൻകൈയും",
+          "text_ml": "പുതിയ കഴിവുകൾ പഠിക്കുന്നു, മെച്ചപ്പെടുത്തലുകൾ നിർദ്ദേശിക്കുന്നു, AI ടൂളുകൾ ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "number": 13,
+          "section": "role",
+          "title_en": "Skill in the assigned stack",
+          "text_en": "Builds features well in Spring Boot, React or both, as assigned",
+          "title_ml": "ചുമതലയുള്ള സാങ്കേതികവിദ്യയിലെ കഴിവ്",
+          "text_ml": "ഏൽപ്പിച്ചതനുസരിച്ച് Spring Boot, React അല്ലെങ്കിൽ രണ്ടിലും ഫീച്ചറുകൾ നന്നായി നിർമ്മിക്കുന്നു"
+        },
+        {
+          "number": 14,
+          "section": "role",
+          "title_en": "Code quality",
+          "text_en": "Writes readable, reusable code that follows team standards and passes review with few corrections",
+          "title_ml": "കോഡിന്റെ ഗുണനിലവാരം",
+          "text_ml": "ടീം മാനദണ്ഡങ്ങൾ പാലിച്ച്, എളുപ്പം വായിക്കാവുന്നതും പുനരുപയോഗിക്കാവുന്നതുമായ കോഡ് എഴുതുന്നു; റിവ്യൂവിൽ തിരുത്തലുകൾ കുറവാണ്"
+        },
+        {
+          "number": 15,
+          "section": "role",
+          "title_en": "Design and APIs",
+          "text_en": "Designs services, APIs and screens that are clear, reusable and easy to change",
+          "title_ml": "ഡിസൈനും API-കളും",
+          "text_ml": "വ്യക്തവും പുനരുപയോഗിക്കാവുന്നതും എളുപ്പം മാറ്റാവുന്നതുമായ സർവീസുകളും API-കളും സ്ക്രീനുകളും രൂപകൽപ്പന ചെയ്യുന്നു"
+        },
+        {
+          "number": 16,
+          "section": "role",
+          "title_en": "Database work",
+          "text_en": "Writes correct, efficient queries and handles transactions and schema changes safely",
+          "title_ml": "ഡാറ്റാബേസ് ജോലി",
+          "text_ml": "കൃത്യവും കാര്യക്ഷമവുമായ ക്വറികൾ എഴുതുന്നു, ട്രാൻസാക്ഷനുകളും സ്കീമ മാറ്റങ്ങളും സുരക്ഷിതമായി കൈകാര്യം ചെയ്യുന്നു"
+        },
+        {
+          "number": 17,
+          "section": "role",
+          "title_en": "Secure coding",
+          "text_en": "Applies access control, input validation and audit logging, and fixes security findings promptly",
+          "title_ml": "സുരക്ഷിത കോഡിംഗ്",
+          "text_ml": "ആക്സസ് നിയന്ത്രണം, ഇൻപുട്ട് പരിശോധന, ഓഡിറ്റ് ലോഗ് എന്നിവ നടപ്പാക്കുന്നു, കണ്ടെത്തിയ സുരക്ഷാ പ്രശ്നങ്ങൾ ഉടൻ പരിഹരിക്കുന്നു"
+        },
+        {
+          "number": 18,
+          "section": "role",
+          "title_en": "Developer testing",
+          "text_en": "Writes unit and integration tests and hands over builds that are ready for QA",
+          "title_ml": "ഡെവലപ്പർ പരിശോധന",
+          "text_ml": "യൂണിറ്റ്, ഇന്റഗ്രേഷൻ ടെസ്റ്റുകൾ എഴുതുന്നു, QA പരിശോധനയ്ക്ക് തയ്യാറായ ബിൽഡുകൾ കൈമാറുന്നു"
+        },
+        {
+          "number": 19,
+          "section": "role",
+          "title_en": "Debugging and performance",
+          "text_en": "Fixes defects at the root, with few reopened tickets, and improves slow functions",
+          "title_ml": "പിഴവ് തിരുത്തലും പ്രവർത്തനവേഗവും",
+          "text_ml": "പിഴവുകൾ മൂലകാരണം കണ്ടെത്തി പരിഹരിക്കുന്നു, വീണ്ടും തുറക്കുന്ന ടിക്കറ്റുകൾ കുറവാണ്, വേഗം കുറഞ്ഞ ഭാഗങ്ങൾ മെച്ചപ്പെടുത്തുന്നു"
+        },
+        {
+          "number": 20,
+          "section": "role",
+          "title_en": "Code review and release",
+          "text_en": "Reviews others' code usefully and supports builds, deployment and rollback",
+          "title_ml": "കോഡ് റിവ്യൂവും റിലീസും",
+          "text_ml": "മറ്റുള്ളവരുടെ കോഡ് പ്രയോജനകരമായി റിവ്യൂ ചെയ്യുന്നു, ബിൽഡ്, ഡിപ്ലോയ്‌മെന്റ്, റോൾബാക്ക് എന്നിവയിൽ സഹായിക്കുന്നു"
+        }
+      ]
+    },
+    {
+      "code": "mobile",
+      "tab_label": "Mobile",
+      "name": "Mobile App Developer",
+      "allows_empanelled": true,
+      "allows_on_role": true,
+      "questions": [
+        {
+          "number": 1,
+          "section": "common",
+          "title_en": "Attitude and ownership",
+          "text_en": "Takes responsibility, accepts feedback and follows work through without reminders",
+          "title_ml": "മനോഭാവവും ഉത്തരവാദിത്തബോധവും",
+          "text_ml": "ഉത്തരവാദിത്തം ഏറ്റെടുക്കുന്നു, അഭിപ്രായങ്ങൾ സ്വീകരിക്കുന്നു, ഓർമ്മിപ്പിക്കാതെ തന്നെ ജോലി പൂർത്തിയാക്കുന്നു"
+        },
+        {
+          "number": 2,
+          "section": "common",
+          "title_en": "Attendance and leave",
+          "text_en": "Is regular and punctual, plans leave ahead and hands over work. Sanctioned leave is not penalised",
+          "title_ml": "ഹാജരും അവധിയും",
+          "text_ml": "കൃത്യമായും സമയത്തും ഹാജരാകുന്നു, അവധി മുൻകൂട്ടി ആസൂത്രണം ചെയ്ത് ജോലി കൈമാറുന്നു. അനുവദിച്ച അവധിയുടെ പേരിൽ പോയിന്റ് കുറയ്ക്കരുത്"
+        },
+        {
+          "number": 3,
+          "section": "common",
+          "title_en": "Teamwork and communication",
+          "text_en": "Shares information, supports colleagues and raises problems early",
+          "title_ml": "കൂട്ടായ പ്രവർത്തനവും ആശയവിനിമയവും",
+          "text_ml": "വിവരങ്ങൾ പങ്കുവയ്ക്കുന്നു, സഹപ്രവർത്തകരെ സഹായിക്കുന്നു, പ്രശ്നങ്ങൾ നേരത്തെ അറിയിക്കുന്നു"
+        },
+        {
+          "number": 4,
+          "section": "common",
+          "title_en": "Integrity and data confidentiality",
+          "text_en": "Protects citizen data, credentials and source code, and follows office rules",
+          "title_ml": "സത്യസന്ധതയും ഡാറ്റയുടെ രഹസ്യസ്വഭാവവും",
+          "text_ml": "പൗരന്മാരുടെ വിവരങ്ങൾ, പാസ്‌വേഡുകൾ, സോഴ്സ് കോഡ് എന്നിവ സംരക്ഷിക്കുന്നു, ഓഫീസ് ചട്ടങ്ങൾ പാലിക്കുന്നു"
+        },
+        {
+          "number": 5,
+          "section": "common",
+          "title_en": "Agile Scrum participation",
+          "text_en": "Contributes in stand-ups, sprint planning, reviews and retrospectives",
+          "title_ml": "എജൈൽ സ്ക്രം പങ്കാളിത്തം",
+          "text_ml": "സ്റ്റാൻഡ്-അപ്പ്, സ്പ്രിന്റ് പ്ലാനിംഗ്, റിവ്യൂ, റെട്രോസ്പെക്ടീവ് എന്നിവയിൽ സജീവമായി പങ്കെടുക്കുന്നു"
+        },
+        {
+          "number": 6,
+          "section": "common",
+          "title_en": "Meeting commitments",
+          "text_en": "Estimates realistically and completes sprint work on time",
+          "title_ml": "ഏറ്റെടുത്ത ജോലി പൂർത്തിയാക്കൽ",
+          "text_ml": "വേണ്ട സമയം യാഥാർത്ഥ്യബോധത്തോടെ കണക്കാക്കുന്നു, സ്പ്രിന്റിലെ ജോലി സമയത്ത് തീർക്കുന്നു"
+        },
+        {
+          "number": 7,
+          "section": "common",
+          "title_en": "Jira, Git and documentation",
+          "text_en": "Keeps tickets, commits and documents complete and current",
+          "title_ml": "Jira, Git, ഡോക്യുമെന്റേഷൻ",
+          "text_ml": "ടിക്കറ്റുകളും കമ്മിറ്റുകളും രേഖകളും പൂർണ്ണമായും പുതുക്കിയും സൂക്ഷിക്കുന്നു"
+        },
+        {
+          "number": 8,
+          "section": "common",
+          "title_en": "Problem solving and field support",
+          "text_en": "Finds root causes and responds quickly to live issues from local bodies",
+          "title_ml": "പ്രശ്നപരിഹാരവും ഫീൽഡ് പിന്തുണയും",
+          "text_ml": "പ്രശ്നത്തിന്റെ മൂലകാരണം കണ്ടെത്തുന്നു, തദ്ദേശ സ്ഥാപനങ്ങളിൽ നിന്നുള്ള പ്രശ്നങ്ങളോട് വേഗത്തിൽ പ്രതികരിക്കുന്നു"
+        },
+        {
+          "number": 9,
+          "section": "common",
+          "title_en": "Module domain knowledge",
+          "text_en": "Understands the rules, workflow, fees and exceptions of the assigned module",
+          "title_ml": "മൊഡ്യൂൾ വിഷയത്തിലെ അറിവ്",
+          "text_ml": "ചുമതലയുള്ള മൊഡ്യൂളിന്റെ ചട്ടങ്ങൾ, പ്രവർത്തനക്രമം, ഫീസ്, ഇളവുകളും പ്രത്യേക സാഹചര്യങ്ങളും എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 10,
+          "section": "common",
+          "title_en": "Knowledge of K-SMART",
+          "text_en": "Understands the platform, its user roles and how this module links to others",
+          "title_ml": "K-SMART സംബന്ധിച്ച അറിവ്",
+          "text_ml": "പ്ലാറ്റ്ഫോം, ഉപയോക്താക്കളുടെ ചുമതലകൾ, ഈ മൊഡ്യൂളിന് മറ്റുള്ളവയുമായുള്ള ബന്ധം എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 11,
+          "section": "common",
+          "title_en": "Local government concepts",
+          "text_en": "Understands the Panchayat Raj and Municipality Acts, office roles, file flow and citizen services as they affect the work",
+          "title_ml": "തദ്ദേശ സ്വയംഭരണ ആശയങ്ങൾ",
+          "text_ml": "ജോലിയുമായി ബന്ധപ്പെട്ട പഞ്ചായത്ത് രാജ്, മുനിസിപ്പാലിറ്റി നിയമങ്ങൾ, ഓഫീസ് ചുമതലകൾ, ഫയൽ നീക്കം, പൗരസേവനങ്ങൾ എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 12,
+          "section": "common",
+          "title_en": "Learning and initiative",
+          "text_en": "Learns new skills, suggests improvements and uses AI tools responsibly",
+          "title_ml": "പഠനവും മുൻകൈയും",
+          "text_ml": "പുതിയ കഴിവുകൾ പഠിക്കുന്നു, മെച്ചപ്പെടുത്തലുകൾ നിർദ്ദേശിക്കുന്നു, AI ടൂളുകൾ ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "number": 13,
+          "section": "role",
+          "title_en": "Flutter and Dart skill",
+          "text_en": "Builds features well, with clean, reusable widgets and sound state management",
+          "title_ml": "Flutter, Dart കഴിവ്",
+          "text_ml": "വൃത്തിയുള്ളതും പുനരുപയോഗിക്കാവുന്നതുമായ വിജറ്റുകളും മികച്ച സ്റ്റേറ്റ് മാനേജ്മെന്റും ഉപയോഗിച്ച് ഫീച്ചറുകൾ നന്നായി നിർമ്മിക്കുന്നു"
+        },
+        {
+          "number": 14,
+          "section": "role",
+          "title_en": "User interface and accessibility",
+          "text_en": "Matches approved designs, works in Malayalam and English, and suits all screen sizes and older users",
+          "title_ml": "യൂസർ ഇന്റർഫേസും ഉപയോഗസൗകര്യവും",
+          "text_ml": "അംഗീകരിച്ച ഡിസൈൻ പാലിക്കുന്നു, മലയാളത്തിലും ഇംഗ്ലീഷിലും പ്രവർത്തിക്കുന്നു, എല്ലാ സ്ക്രീൻ വലുപ്പങ്ങൾക്കും മുതിർന്നവർക്കും അനുയോജ്യമാക്കുന്നു"
+        },
+        {
+          "number": 15,
+          "section": "role",
+          "title_en": "API integration",
+          "text_en": "Handles login, errors, timeouts and changed responses correctly",
+          "title_ml": "API സംയോജനം",
+          "text_ml": "ലോഗിൻ, പിശകുകൾ, ടൈംഔട്ട്, മാറിയ റെസ്പോൺസുകൾ എന്നിവ ശരിയായി കൈകാര്യം ചെയ്യുന്നു"
+        },
+        {
+          "number": 16,
+          "section": "role",
+          "title_en": "Weak network and offline use",
+          "text_en": "Keeps the app usable and data safe when the connection is poor or lost",
+          "title_ml": "ദുർബല നെറ്റ്‌വർക്കും ഓഫ്‌ലൈൻ ഉപയോഗവും",
+          "text_ml": "കണക്ഷൻ മോശമാകുമ്പോഴും നഷ്ടപ്പെടുമ്പോഴും ആപ്പ് ഉപയോഗിക്കാനാകുമെന്നും ഡാറ്റ സുരക്ഷിതമാണെന്നും ഉറപ്പാക്കുന്നു"
+        },
+        {
+          "number": 17,
+          "section": "role",
+          "title_en": "Stability and performance",
+          "text_en": "Keeps crashes low, screens fast, and battery and data use reasonable",
+          "title_ml": "സ്ഥിരതയും പ്രവർത്തനവേഗവും",
+          "text_ml": "ആപ്പ് ക്രാഷുകൾ കുറയ്ക്കുന്നു, സ്ക്രീനുകൾ വേഗത്തിലാക്കുന്നു, ബാറ്ററി, ഡാറ്റ ഉപയോഗം മിതമായി നിലനിർത്തുന്നു"
+        },
+        {
+          "number": 18,
+          "section": "role",
+          "title_en": "Mobile security",
+          "text_en": "Protects stored data, tokens, permissions and payment steps",
+          "title_ml": "മൊബൈൽ സുരക്ഷ",
+          "text_ml": "ഫോണിൽ സൂക്ഷിക്കുന്ന ഡാറ്റ, ടോക്കണുകൾ, അനുമതികൾ, പേയ്‌മെന്റ് ഘട്ടങ്ങൾ എന്നിവ സംരക്ഷിക്കുന്നു"
+        },
+        {
+          "number": 19,
+          "section": "role",
+          "title_en": "Device testing",
+          "text_en": "Tests on different phones and OS versions before handing over to QA",
+          "title_ml": "ഉപകരണ പരിശോധന",
+          "text_ml": "QA-യ്ക്ക് കൈമാറുന്നതിന് മുമ്പ് വിവിധ ഫോണുകളിലും OS പതിപ്പുകളിലും പരിശോധിക്കുന്നു"
+        },
+        {
+          "number": 20,
+          "section": "role",
+          "title_en": "Release and store management",
+          "text_en": "Manages versions, signing, store submission and quick fixes after release",
+          "title_ml": "റിലീസും സ്റ്റോർ മാനേജ്മെന്റും",
+          "text_ml": "പതിപ്പുകൾ, സൈനിംഗ്, സ്റ്റോറിൽ സമർപ്പിക്കൽ, റിലീസിന് ശേഷമുള്ള അടിയന്തര തിരുത്തലുകൾ എന്നിവ കൈകാര്യം ചെയ്യുന്നു"
+        }
+      ]
+    },
+    {
+      "code": "qa",
+      "tab_label": "QA",
+      "name": "QA Personnel",
+      "allows_empanelled": false,
+      "allows_on_role": true,
+      "questions": [
+        {
+          "number": 1,
+          "section": "common",
+          "title_en": "Attitude and ownership",
+          "text_en": "Takes responsibility, accepts feedback and follows work through without reminders",
+          "title_ml": "മനോഭാവവും ഉത്തരവാദിത്തബോധവും",
+          "text_ml": "ഉത്തരവാദിത്തം ഏറ്റെടുക്കുന്നു, അഭിപ്രായങ്ങൾ സ്വീകരിക്കുന്നു, ഓർമ്മിപ്പിക്കാതെ തന്നെ ജോലി പൂർത്തിയാക്കുന്നു"
+        },
+        {
+          "number": 2,
+          "section": "common",
+          "title_en": "Attendance and leave",
+          "text_en": "Is regular and punctual, plans leave ahead and hands over work. Sanctioned leave is not penalised",
+          "title_ml": "ഹാജരും അവധിയും",
+          "text_ml": "കൃത്യമായും സമയത്തും ഹാജരാകുന്നു, അവധി മുൻകൂട്ടി ആസൂത്രണം ചെയ്ത് ജോലി കൈമാറുന്നു. അനുവദിച്ച അവധിയുടെ പേരിൽ പോയിന്റ് കുറയ്ക്കരുത്"
+        },
+        {
+          "number": 3,
+          "section": "common",
+          "title_en": "Teamwork and communication",
+          "text_en": "Shares information, supports colleagues and raises problems early",
+          "title_ml": "കൂട്ടായ പ്രവർത്തനവും ആശയവിനിമയവും",
+          "text_ml": "വിവരങ്ങൾ പങ്കുവയ്ക്കുന്നു, സഹപ്രവർത്തകരെ സഹായിക്കുന്നു, പ്രശ്നങ്ങൾ നേരത്തെ അറിയിക്കുന്നു"
+        },
+        {
+          "number": 4,
+          "section": "common",
+          "title_en": "Integrity and data confidentiality",
+          "text_en": "Protects citizen data, credentials and source code, and follows office rules",
+          "title_ml": "സത്യസന്ധതയും ഡാറ്റയുടെ രഹസ്യസ്വഭാവവും",
+          "text_ml": "പൗരന്മാരുടെ വിവരങ്ങൾ, പാസ്‌വേഡുകൾ, സോഴ്സ് കോഡ് എന്നിവ സംരക്ഷിക്കുന്നു, ഓഫീസ് ചട്ടങ്ങൾ പാലിക്കുന്നു"
+        },
+        {
+          "number": 5,
+          "section": "common",
+          "title_en": "Agile Scrum participation",
+          "text_en": "Contributes in stand-ups, sprint planning, reviews and retrospectives",
+          "title_ml": "എജൈൽ സ്ക്രം പങ്കാളിത്തം",
+          "text_ml": "സ്റ്റാൻഡ്-അപ്പ്, സ്പ്രിന്റ് പ്ലാനിംഗ്, റിവ്യൂ, റെട്രോസ്പെക്ടീവ് എന്നിവയിൽ സജീവമായി പങ്കെടുക്കുന്നു"
+        },
+        {
+          "number": 6,
+          "section": "common",
+          "title_en": "Meeting commitments",
+          "text_en": "Estimates realistically and completes sprint work on time",
+          "title_ml": "ഏറ്റെടുത്ത ജോലി പൂർത്തിയാക്കൽ",
+          "text_ml": "വേണ്ട സമയം യാഥാർത്ഥ്യബോധത്തോടെ കണക്കാക്കുന്നു, സ്പ്രിന്റിലെ ജോലി സമയത്ത് തീർക്കുന്നു"
+        },
+        {
+          "number": 7,
+          "section": "common",
+          "title_en": "Jira, Git and documentation",
+          "text_en": "Keeps tickets, test records and documents complete and current",
+          "title_ml": "Jira, Git, ഡോക്യുമെന്റേഷൻ",
+          "text_ml": "ടിക്കറ്റുകളും പരിശോധനാ രേഖകളും മറ്റ് രേഖകളും പൂർണ്ണമായും പുതുക്കിയും സൂക്ഷിക്കുന്നു"
+        },
+        {
+          "number": 8,
+          "section": "common",
+          "title_en": "Problem solving and field support",
+          "text_en": "Reproduces and explains live issues from local bodies quickly",
+          "title_ml": "പ്രശ്നപരിഹാരവും ഫീൽഡ് പിന്തുണയും",
+          "text_ml": "തദ്ദേശ സ്ഥാപനങ്ങളിൽ നിന്നുള്ള പ്രശ്നങ്ങൾ വേഗത്തിൽ പുനഃസൃഷ്ടിച്ച് പരിശോധിക്കുകയും വിശദീകരിക്കുകയും ചെയ്യുന്നു"
+        },
+        {
+          "number": 9,
+          "section": "common",
+          "title_en": "Module domain knowledge",
+          "text_en": "Understands the rules, workflow, fees and exceptions of the assigned module",
+          "title_ml": "മൊഡ്യൂൾ വിഷയത്തിലെ അറിവ്",
+          "text_ml": "ചുമതലയുള്ള മൊഡ്യൂളിന്റെ ചട്ടങ്ങൾ, പ്രവർത്തനക്രമം, ഫീസ്, ഇളവുകളും പ്രത്യേക സാഹചര്യങ്ങളും എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 10,
+          "section": "common",
+          "title_en": "Knowledge of K-SMART",
+          "text_en": "Understands the platform, its user roles and how this module links to others",
+          "title_ml": "K-SMART സംബന്ധിച്ച അറിവ്",
+          "text_ml": "പ്ലാറ്റ്ഫോം, ഉപയോക്താക്കളുടെ ചുമതലകൾ, ഈ മൊഡ്യൂളിന് മറ്റുള്ളവയുമായുള്ള ബന്ധം എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 11,
+          "section": "common",
+          "title_en": "Local government concepts",
+          "text_en": "Understands the Panchayat Raj and Municipality Acts, office roles, file flow and citizen services as they affect the work",
+          "title_ml": "തദ്ദേശ സ്വയംഭരണ ആശയങ്ങൾ",
+          "text_ml": "ജോലിയുമായി ബന്ധപ്പെട്ട പഞ്ചായത്ത് രാജ്, മുനിസിപ്പാലിറ്റി നിയമങ്ങൾ, ഓഫീസ് ചുമതലകൾ, ഫയൽ നീക്കം, പൗരസേവനങ്ങൾ എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 12,
+          "section": "common",
+          "title_en": "Learning and initiative",
+          "text_en": "Learns new skills, suggests improvements and uses AI tools responsibly",
+          "title_ml": "പഠനവും മുൻകൈയും",
+          "text_ml": "പുതിയ കഴിവുകൾ പഠിക്കുന്നു, മെച്ചപ്പെടുത്തലുകൾ നിർദ്ദേശിക്കുന്നു, AI ടൂളുകൾ ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "number": 13,
+          "section": "role",
+          "title_en": "Requirement analysis and test design",
+          "text_en": "Finds gaps in requirements early and writes test cases for normal, error and rule-based situations",
+          "title_ml": "ആവശ്യകതാ വിശകലനവും ടെസ്റ്റ് രൂപകൽപ്പനയും",
+          "text_ml": "ആവശ്യകതകളിലെ കുറവുകൾ നേരത്തെ കണ്ടെത്തുന്നു; സാധാരണ, പിശക്, ചട്ടാധിഷ്ഠിത സാഹചര്യങ്ങൾക്കുള്ള ടെസ്റ്റ് കേസുകൾ എഴുതുന്നു"
+        },
+        {
+          "number": 14,
+          "section": "role",
+          "title_en": "Test execution",
+          "text_en": "Completes functional, integration and regression testing for each release",
+          "title_ml": "പരിശോധനാ നിർവഹണം",
+          "text_ml": "ഓരോ റിലീസിനും ഫങ്ഷണൽ, ഇന്റഗ്രേഷൻ, റിഗ്രഷൻ പരിശോധനകൾ പൂർത്തിയാക്കുന്നു"
+        },
+        {
+          "number": 15,
+          "section": "role",
+          "title_en": "Defect reporting",
+          "text_en": "Reports clear, reproducible defects with correct severity, and retests promptly",
+          "title_ml": "പിഴവ് റിപ്പോർട്ടിംഗ്",
+          "text_ml": "വ്യക്തവും ആവർത്തിച്ച് കാണിക്കാവുന്നതുമായ പിഴവുകൾ ശരിയായ ഗൗരവനിലയോടെ റിപ്പോർട്ട് ചെയ്യുന്നു, വേഗത്തിൽ വീണ്ടും പരിശോധിക്കുന്നു"
+        },
+        {
+          "number": 16,
+          "section": "role",
+          "title_en": "Defects missed",
+          "text_en": "Few serious defects within the tested scope reach live users",
+          "title_ml": "വിട്ടുപോയ പിഴവുകൾ",
+          "text_ml": "പരിശോധിച്ച ഭാഗങ്ങളിലെ ഗുരുതര പിഴവുകൾ യഥാർത്ഥ ഉപയോക്താക്കളിലെത്തുന്നത് വളരെ കുറവാണ്"
+        },
+        {
+          "number": 17,
+          "section": "role",
+          "title_en": "API and data testing",
+          "text_en": "Checks APIs, calculations, database results and links between modules",
+          "title_ml": "API, ഡാറ്റ പരിശോധന",
+          "text_ml": "API-കൾ, കണക്കുകൂട്ടലുകൾ, ഡാറ്റാബേസ് ഫലങ്ങൾ, മൊഡ്യൂളുകൾ തമ്മിലുള്ള ബന്ധം എന്നിവ പരിശോധിക്കുന്നു"
+        },
+        {
+          "number": 18,
+          "section": "role",
+          "title_en": "Test automation",
+          "text_en": "Builds and maintains useful automated tests for repeated checks",
+          "title_ml": "ടെസ്റ്റ് ഓട്ടോമേഷൻ",
+          "text_ml": "ആവർത്തിച്ചുള്ള പരിശോധനകൾക്ക് പ്രയോജനകരമായ ഓട്ടോമേറ്റഡ് ടെസ്റ്റുകൾ നിർമ്മിക്കുകയും പരിപാലിക്കുകയും ചെയ്യുന്നു"
+        },
+        {
+          "number": 19,
+          "section": "role",
+          "title_en": "Performance, security and accessibility checks",
+          "text_en": "Covers basic load, role access, browser and Malayalam checks",
+          "title_ml": "പ്രവർത്തനക്ഷമത, സുരക്ഷ, ഉപയോഗസൗകര്യ പരിശോധനകൾ",
+          "text_ml": "അടിസ്ഥാന ലോഡ്, ചുമതല അനുസരിച്ചുള്ള ആക്സസ്, ബ്രൗസർ, മലയാളം എന്നിവ പരിശോധിക്കുന്നു"
+        },
+        {
+          "number": 20,
+          "section": "role",
+          "title_en": "User acceptance and release sign-off",
+          "text_en": "Supports user testing and gives an honest, evidence-based release opinion, even under pressure",
+          "title_ml": "ഉപയോക്തൃ സ്വീകാര്യതയും റിലീസ് അംഗീകാരവും",
+          "text_ml": "ഉപയോക്തൃ പരിശോധനയെ സഹായിക്കുന്നു; സമ്മർദ്ദത്തിലും തെളിവുകളുടെ അടിസ്ഥാനത്തിൽ സത്യസന്ധമായ റിലീസ് അഭിപ്രായം നൽകുന്നു"
+        }
+      ]
+    },
+    {
+      "code": "data",
+      "tab_label": "Data",
+      "name": "Data Developer",
+      "allows_empanelled": true,
+      "allows_on_role": true,
+      "questions": [
+        {
+          "number": 1,
+          "section": "common",
+          "title_en": "Attitude and ownership",
+          "text_en": "Takes responsibility, accepts feedback and follows work through without reminders",
+          "title_ml": "മനോഭാവവും ഉത്തരവാദിത്തബോധവും",
+          "text_ml": "ഉത്തരവാദിത്തം ഏറ്റെടുക്കുന്നു, അഭിപ്രായങ്ങൾ സ്വീകരിക്കുന്നു, ഓർമ്മിപ്പിക്കാതെ തന്നെ ജോലി പൂർത്തിയാക്കുന്നു"
+        },
+        {
+          "number": 2,
+          "section": "common",
+          "title_en": "Attendance and leave",
+          "text_en": "Is regular and punctual, plans leave ahead and hands over work. Sanctioned leave is not penalised",
+          "title_ml": "ഹാജരും അവധിയും",
+          "text_ml": "കൃത്യമായും സമയത്തും ഹാജരാകുന്നു, അവധി മുൻകൂട്ടി ആസൂത്രണം ചെയ്ത് ജോലി കൈമാറുന്നു. അനുവദിച്ച അവധിയുടെ പേരിൽ പോയിന്റ് കുറയ്ക്കരുത്"
+        },
+        {
+          "number": 3,
+          "section": "common",
+          "title_en": "Teamwork and communication",
+          "text_en": "Shares information, supports colleagues and raises problems early",
+          "title_ml": "കൂട്ടായ പ്രവർത്തനവും ആശയവിനിമയവും",
+          "text_ml": "വിവരങ്ങൾ പങ്കുവയ്ക്കുന്നു, സഹപ്രവർത്തകരെ സഹായിക്കുന്നു, പ്രശ്നങ്ങൾ നേരത്തെ അറിയിക്കുന്നു"
+        },
+        {
+          "number": 4,
+          "section": "common",
+          "title_en": "Integrity and data confidentiality",
+          "text_en": "Protects citizen data, credentials and source code, and follows office rules",
+          "title_ml": "സത്യസന്ധതയും ഡാറ്റയുടെ രഹസ്യസ്വഭാവവും",
+          "text_ml": "പൗരന്മാരുടെ വിവരങ്ങൾ, പാസ്‌വേഡുകൾ, സോഴ്സ് കോഡ് എന്നിവ സംരക്ഷിക്കുന്നു, ഓഫീസ് ചട്ടങ്ങൾ പാലിക്കുന്നു"
+        },
+        {
+          "number": 5,
+          "section": "common",
+          "title_en": "Agile Scrum participation",
+          "text_en": "Contributes in stand-ups, sprint planning, reviews and retrospectives",
+          "title_ml": "എജൈൽ സ്ക്രം പങ്കാളിത്തം",
+          "text_ml": "സ്റ്റാൻഡ്-അപ്പ്, സ്പ്രിന്റ് പ്ലാനിംഗ്, റിവ്യൂ, റെട്രോസ്പെക്ടീവ് എന്നിവയിൽ സജീവമായി പങ്കെടുക്കുന്നു"
+        },
+        {
+          "number": 6,
+          "section": "common",
+          "title_en": "Meeting commitments",
+          "text_en": "Estimates realistically and completes sprint work on time",
+          "title_ml": "ഏറ്റെടുത്ത ജോലി പൂർത്തിയാക്കൽ",
+          "text_ml": "വേണ്ട സമയം യാഥാർത്ഥ്യബോധത്തോടെ കണക്കാക്കുന്നു, സ്പ്രിന്റിലെ ജോലി സമയത്ത് തീർക്കുന്നു"
+        },
+        {
+          "number": 7,
+          "section": "common",
+          "title_en": "Jira, Git and documentation",
+          "text_en": "Keeps tickets, commits and documents complete and current",
+          "title_ml": "Jira, Git, ഡോക്യുമെന്റേഷൻ",
+          "text_ml": "ടിക്കറ്റുകളും കമ്മിറ്റുകളും രേഖകളും പൂർണ്ണമായും പുതുക്കിയും സൂക്ഷിക്കുന്നു"
+        },
+        {
+          "number": 8,
+          "section": "common",
+          "title_en": "Problem solving and field support",
+          "text_en": "Finds root causes and responds quickly to live issues from local bodies",
+          "title_ml": "പ്രശ്നപരിഹാരവും ഫീൽഡ് പിന്തുണയും",
+          "text_ml": "പ്രശ്നത്തിന്റെ മൂലകാരണം കണ്ടെത്തുന്നു, തദ്ദേശ സ്ഥാപനങ്ങളിൽ നിന്നുള്ള പ്രശ്നങ്ങളോട് വേഗത്തിൽ പ്രതികരിക്കുന്നു"
+        },
+        {
+          "number": 9,
+          "section": "common",
+          "title_en": "Module domain knowledge",
+          "text_en": "Understands the rules, workflow, fees and exceptions of the assigned module",
+          "title_ml": "മൊഡ്യൂൾ വിഷയത്തിലെ അറിവ്",
+          "text_ml": "ചുമതലയുള്ള മൊഡ്യൂളിന്റെ ചട്ടങ്ങൾ, പ്രവർത്തനക്രമം, ഫീസ്, ഇളവുകളും പ്രത്യേക സാഹചര്യങ്ങളും എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 10,
+          "section": "common",
+          "title_en": "Knowledge of K-SMART",
+          "text_en": "Understands the platform, its user roles and how this module links to others",
+          "title_ml": "K-SMART സംബന്ധിച്ച അറിവ്",
+          "text_ml": "പ്ലാറ്റ്ഫോം, ഉപയോക്താക്കളുടെ ചുമതലകൾ, ഈ മൊഡ്യൂളിന് മറ്റുള്ളവയുമായുള്ള ബന്ധം എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 11,
+          "section": "common",
+          "title_en": "Local government concepts",
+          "text_en": "Understands the Panchayat Raj and Municipality Acts, office roles, file flow and citizen services as they affect the work",
+          "title_ml": "തദ്ദേശ സ്വയംഭരണ ആശയങ്ങൾ",
+          "text_ml": "ജോലിയുമായി ബന്ധപ്പെട്ട പഞ്ചായത്ത് രാജ്, മുനിസിപ്പാലിറ്റി നിയമങ്ങൾ, ഓഫീസ് ചുമതലകൾ, ഫയൽ നീക്കം, പൗരസേവനങ്ങൾ എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 12,
+          "section": "common",
+          "title_en": "Learning and initiative",
+          "text_en": "Learns new skills, suggests improvements and uses AI tools responsibly",
+          "title_ml": "പഠനവും മുൻകൈയും",
+          "text_ml": "പുതിയ കഴിവുകൾ പഠിക്കുന്നു, മെച്ചപ്പെടുത്തലുകൾ നിർദ്ദേശിക്കുന്നു, AI ടൂളുകൾ ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "number": 13,
+          "section": "role",
+          "title_en": "Data modelling",
+          "text_en": "Designs tables, keys and master data that are consistent and avoid duplication",
+          "title_ml": "ഡാറ്റ മോഡലിംഗ്",
+          "text_ml": "പൊരുത്തമുള്ളതും ആവർത്തനം ഒഴിവാക്കുന്നതുമായ ടേബിളുകളും കീകളും മാസ്റ്റർ ഡാറ്റയും രൂപകൽപ്പന ചെയ്യുന്നു"
+        },
+        {
+          "number": 14,
+          "section": "role",
+          "title_en": "SQL and performance",
+          "text_en": "Writes correct, efficient queries and procedures, and tunes slow ones",
+          "title_ml": "SQL, പ്രവർത്തനവേഗം",
+          "text_ml": "കൃത്യവും കാര്യക്ഷമവുമായ ക്വറികളും പ്രൊസീജറുകളും എഴുതുന്നു, വേഗം കുറഞ്ഞവ മെച്ചപ്പെടുത്തുന്നു"
+        },
+        {
+          "number": 15,
+          "section": "role",
+          "title_en": "Python for data work",
+          "text_en": "Writes clear, tested Python scripts to clean, transform, check and automate data (such as pandas or PySpark)",
+          "title_ml": "ഡാറ്റ ജോലിക്കുള്ള Python",
+          "text_ml": "ഡാറ്റ ശുദ്ധീകരിക്കാനും രൂപാന്തരപ്പെടുത്താനും പരിശോധിക്കാനും ഓട്ടോമേറ്റ് ചെയ്യാനും വ്യക്തവും പരിശോധിച്ചതുമായ Python സ്ക്രിപ്റ്റുകൾ എഴുതുന്നു (ഉദാ: pandas, PySpark)"
+        },
+        {
+          "number": 16,
+          "section": "role",
+          "title_en": "AWS data tools",
+          "text_en": "Uses the AWS services needed for the work (such as S3, Glue, Athena, Redshift or RDS) correctly, securely and with cost in mind",
+          "title_ml": "AWS ഡാറ്റ ടൂളുകൾ",
+          "text_ml": "ജോലിക്ക് ആവശ്യമായ AWS സേവനങ്ങൾ (ഉദാ: S3, Glue, Athena, Redshift, RDS) ശരിയായും സുരക്ഷിതമായും ചെലവ് ശ്രദ്ധിച്ചും ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "number": 17,
+          "section": "role",
+          "title_en": "Data migration and pipelines",
+          "text_en": "Moves legacy local body data accurately with reconciliation and rollback, and builds reliable data transfers with logging and error handling",
+          "title_ml": "ഡാറ്റ മൈഗ്രേഷനും പൈപ്പ്‌ലൈനുകളും",
+          "text_ml": "തദ്ദേശ സ്ഥാപനങ്ങളുടെ പഴയ ഡാറ്റ ഒത്തുനോക്കലും റോൾബാക്ക് പദ്ധതിയും സഹിതം കൃത്യമായി മാറ്റുന്നു; ലോഗിംഗും പിശക് കൈകാര്യം ചെയ്യലുമുള്ള വിശ്വസനീയമായ ഡാറ്റ കൈമാറ്റം നിർമ്മിക്കുന്നു"
+        },
+        {
+          "number": 18,
+          "section": "role",
+          "title_en": "Data quality and reports",
+          "text_en": "Corrects missing, duplicate and wrong records, and delivers accurate reports and dashboards that match the source data",
+          "title_ml": "ഡാറ്റയുടെ ഗുണനിലവാരവും റിപ്പോർട്ടുകളും",
+          "text_ml": "വിട്ടുപോയതും ഇരട്ടിച്ചതും തെറ്റായതുമായ രേഖകൾ തിരുത്തുന്നു; ഉറവിട ഡാറ്റയുമായി യോജിക്കുന്ന കൃത്യമായ റിപ്പോർട്ടുകളും ഡാഷ്ബോർഡുകളും നൽകുന്നു"
+        },
+        {
+          "number": 19,
+          "section": "role",
+          "title_en": "Data security and privacy",
+          "text_en": "Applies access limits, masking, audit trails and approval for changes to live data",
+          "title_ml": "ഡാറ്റ സുരക്ഷയും സ്വകാര്യതയും",
+          "text_ml": "ആക്സസ് പരിധി, വിവരം മറയ്ക്കൽ, ഓഡിറ്റ് രേഖ, ലൈവ് ഡാറ്റയിലെ മാറ്റങ്ങൾക്കുള്ള അനുമതി എന്നിവ നടപ്പാക്കുന്നു"
+        },
+        {
+          "number": 20,
+          "section": "role",
+          "title_en": "Backup and data documentation",
+          "text_en": "Tests backup and recovery, and keeps the data dictionary and scripts current",
+          "title_ml": "ബാക്കപ്പും ഡാറ്റ രേഖകളും",
+          "text_ml": "ബാക്കപ്പും വീണ്ടെടുക്കലും പരിശോധിക്കുന്നു, ഡാറ്റ ഡിക്ഷണറിയും സ്ക്രിപ്റ്റുകളും പുതുക്കി സൂക്ഷിക്കുന്നു"
+        }
+      ]
+    },
+    {
+      "code": "ui-ux",
+      "tab_label": "UI-UX",
+      "name": "UI/UX Designer",
+      "allows_empanelled": true,
+      "allows_on_role": false,
+      "questions": [
+        {
+          "number": 1,
+          "section": "common",
+          "title_en": "Attitude and ownership",
+          "text_en": "Takes responsibility, accepts feedback and follows work through without reminders",
+          "title_ml": "മനോഭാവവും ഉത്തരവാദിത്തബോധവും",
+          "text_ml": "ഉത്തരവാദിത്തം ഏറ്റെടുക്കുന്നു, അഭിപ്രായങ്ങൾ സ്വീകരിക്കുന്നു, ഓർമ്മിപ്പിക്കാതെ തന്നെ ജോലി പൂർത്തിയാക്കുന്നു"
+        },
+        {
+          "number": 2,
+          "section": "common",
+          "title_en": "Attendance and leave",
+          "text_en": "Is regular and punctual, plans leave ahead and hands over work. Sanctioned leave is not penalised",
+          "title_ml": "ഹാജരും അവധിയും",
+          "text_ml": "കൃത്യമായും സമയത്തും ഹാജരാകുന്നു, അവധി മുൻകൂട്ടി ആസൂത്രണം ചെയ്ത് ജോലി കൈമാറുന്നു. അനുവദിച്ച അവധിയുടെ പേരിൽ പോയിന്റ് കുറയ്ക്കരുത്"
+        },
+        {
+          "number": 3,
+          "section": "common",
+          "title_en": "Teamwork and communication",
+          "text_en": "Shares information, supports colleagues and raises problems early",
+          "title_ml": "കൂട്ടായ പ്രവർത്തനവും ആശയവിനിമയവും",
+          "text_ml": "വിവരങ്ങൾ പങ്കുവയ്ക്കുന്നു, സഹപ്രവർത്തകരെ സഹായിക്കുന്നു, പ്രശ്നങ്ങൾ നേരത്തെ അറിയിക്കുന്നു"
+        },
+        {
+          "number": 4,
+          "section": "common",
+          "title_en": "Integrity and data confidentiality",
+          "text_en": "Protects citizen data, credentials and source code, and follows office rules",
+          "title_ml": "സത്യസന്ധതയും ഡാറ്റയുടെ രഹസ്യസ്വഭാവവും",
+          "text_ml": "പൗരന്മാരുടെ വിവരങ്ങൾ, പാസ്‌വേഡുകൾ, സോഴ്സ് കോഡ് എന്നിവ സംരക്ഷിക്കുന്നു, ഓഫീസ് ചട്ടങ്ങൾ പാലിക്കുന്നു"
+        },
+        {
+          "number": 5,
+          "section": "common",
+          "title_en": "Agile Scrum participation",
+          "text_en": "Contributes in stand-ups, sprint planning, reviews and retrospectives",
+          "title_ml": "എജൈൽ സ്ക്രം പങ്കാളിത്തം",
+          "text_ml": "സ്റ്റാൻഡ്-അപ്പ്, സ്പ്രിന്റ് പ്ലാനിംഗ്, റിവ്യൂ, റെട്രോസ്പെക്ടീവ് എന്നിവയിൽ സജീവമായി പങ്കെടുക്കുന്നു"
+        },
+        {
+          "number": 6,
+          "section": "common",
+          "title_en": "Meeting commitments",
+          "text_en": "Estimates realistically and completes sprint work on time",
+          "title_ml": "ഏറ്റെടുത്ത ജോലി പൂർത്തിയാക്കൽ",
+          "text_ml": "വേണ്ട സമയം യാഥാർത്ഥ്യബോധത്തോടെ കണക്കാക്കുന്നു, സ്പ്രിന്റിലെ ജോലി സമയത്ത് തീർക്കുന്നു"
+        },
+        {
+          "number": 7,
+          "section": "common",
+          "title_en": "Jira, design files and documentation",
+          "text_en": "Keeps tickets, design files and documents complete and current",
+          "title_ml": "Jira, ഡിസൈൻ ഫയലുകൾ, ഡോക്യുമെന്റേഷൻ",
+          "text_ml": "ടിക്കറ്റുകളും ഡിസൈൻ ഫയലുകളും രേഖകളും പൂർണ്ണമായും പുതുക്കിയും സൂക്ഷിക്കുന്നു"
+        },
+        {
+          "number": 8,
+          "section": "common",
+          "title_en": "Problem solving and field support",
+          "text_en": "Finds the cause of usability problems reported by local bodies and improves the design quickly",
+          "title_ml": "പ്രശ്നപരിഹാരവും ഫീൽഡ് പിന്തുണയും",
+          "text_ml": "തദ്ദേശ സ്ഥാപനങ്ങൾ അറിയിക്കുന്ന ഉപയോഗ പ്രശ്നങ്ങളുടെ കാരണം കണ്ടെത്തി ഡിസൈൻ വേഗത്തിൽ മെച്ചപ്പെടുത്തുന്നു"
+        },
+        {
+          "number": 9,
+          "section": "common",
+          "title_en": "Module domain knowledge",
+          "text_en": "Understands the rules, workflow, fees and exceptions of the assigned module",
+          "title_ml": "മൊഡ്യൂൾ വിഷയത്തിലെ അറിവ്",
+          "text_ml": "ചുമതലയുള്ള മൊഡ്യൂളിന്റെ ചട്ടങ്ങൾ, പ്രവർത്തനക്രമം, ഫീസ്, ഇളവുകളും പ്രത്യേക സാഹചര്യങ്ങളും എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 10,
+          "section": "common",
+          "title_en": "Knowledge of K-SMART",
+          "text_en": "Understands the platform, its user roles and how this module links to others",
+          "title_ml": "K-SMART സംബന്ധിച്ച അറിവ്",
+          "text_ml": "പ്ലാറ്റ്ഫോം, ഉപയോക്താക്കളുടെ ചുമതലകൾ, ഈ മൊഡ്യൂളിന് മറ്റുള്ളവയുമായുള്ള ബന്ധം എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 11,
+          "section": "common",
+          "title_en": "Local government concepts",
+          "text_en": "Understands the Panchayat Raj and Municipality Acts, office roles, file flow and citizen services as they affect the work",
+          "title_ml": "തദ്ദേശ സ്വയംഭരണ ആശയങ്ങൾ",
+          "text_ml": "ജോലിയുമായി ബന്ധപ്പെട്ട പഞ്ചായത്ത് രാജ്, മുനിസിപ്പാലിറ്റി നിയമങ്ങൾ, ഓഫീസ് ചുമതലകൾ, ഫയൽ നീക്കം, പൗരസേവനങ്ങൾ എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 12,
+          "section": "common",
+          "title_en": "Learning and initiative",
+          "text_en": "Learns new skills, suggests improvements and uses AI tools responsibly",
+          "title_ml": "പഠനവും മുൻകൈയും",
+          "text_ml": "പുതിയ കഴിവുകൾ പഠിക്കുന്നു, മെച്ചപ്പെടുത്തലുകൾ നിർദ്ദേശിക്കുന്നു, AI ടൂളുകൾ ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "number": 13,
+          "section": "role",
+          "title_en": "User research",
+          "text_en": "Understands the needs of citizens and office staff before designing, through discussion, observation and feedback",
+          "title_ml": "ഉപയോക്തൃ പഠനം",
+          "text_ml": "ഡിസൈൻ ചെയ്യുന്നതിന് മുമ്പ് ചർച്ച, നിരീക്ഷണം, അഭിപ്രായങ്ങൾ എന്നിവയിലൂടെ പൗരന്മാരുടെയും ഓഫീസ് ജീവനക്കാരുടെയും ആവശ്യങ്ങൾ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 14,
+          "section": "role",
+          "title_en": "Wireframes and user flows",
+          "text_en": "Turns requirements into simple, complete screen flows and clickable prototypes",
+          "title_ml": "വയർഫ്രെയിമുകളും യൂസർ ഫ്ലോയും",
+          "text_ml": "ആവശ്യകതകളെ ലളിതവും പൂർണ്ണവുമായ സ്ക്രീൻ ക്രമങ്ങളും പ്രോട്ടോടൈപ്പുകളുമാക്കി മാറ്റുന്നു"
+        },
+        {
+          "number": 15,
+          "section": "role",
+          "title_en": "Visual design",
+          "text_en": "Creates clean, readable screens with good layout, colour, icons and type",
+          "title_ml": "ദൃശ്യ രൂപകൽപ്പന",
+          "text_ml": "മികച്ച ലേഔട്ട്, നിറം, ഐക്കണുകൾ, അക്ഷരങ്ങൾ എന്നിവയോടെ വൃത്തിയുള്ളതും വായിക്കാൻ എളുപ്പമുള്ളതുമായ സ്ക്രീനുകൾ തയ്യാറാക്കുന്നു"
+        },
+        {
+          "number": 16,
+          "section": "role",
+          "title_en": "Design system and consistency",
+          "text_en": "Uses and maintains shared components so that screens look and work alike across K-SMART modules",
+          "title_ml": "ഡിസൈൻ സിസ്റ്റവും ഏകരൂപതയും",
+          "text_ml": "K-SMART മൊഡ്യൂളുകളിലെ സ്ക്രീനുകൾ ഒരുപോലെ കാണാനും പ്രവർത്തിക്കാനും പൊതുവായ ഘടകങ്ങൾ ഉപയോഗിക്കുകയും പരിപാലിക്കുകയും ചെയ്യുന്നു"
+        },
+        {
+          "number": 17,
+          "section": "role",
+          "title_en": "Bilingual and accessible design",
+          "text_en": "Designs that work well in Malayalam and English, and for older users and persons with disabilities",
+          "title_ml": "ദ്വിഭാഷാ, സുഗമ്യ ഡിസൈൻ",
+          "text_ml": "മലയാളത്തിലും ഇംഗ്ലീഷിലും നന്നായി പ്രവർത്തിക്കുന്നതും മുതിർന്നവർക്കും ഭിന്നശേഷിക്കാർക്കും ഉപയോഗിക്കാവുന്നതുമായ ഡിസൈനുകൾ തയ്യാറാക്കുന്നു"
+        },
+        {
+          "number": 18,
+          "section": "role",
+          "title_en": "Responsive and mobile design",
+          "text_en": "Designs that suit phones, tablets and computers of different screen sizes",
+          "title_ml": "റെസ്പോൺസീവ്, മൊബൈൽ ഡിസൈൻ",
+          "text_ml": "വിവിധ സ്ക്രീൻ വലുപ്പമുള്ള ഫോണുകൾക്കും ടാബ്‌ലെറ്റുകൾക്കും കമ്പ്യൂട്ടറുകൾക്കും അനുയോജ്യമായ ഡിസൈനുകൾ തയ്യാറാക്കുന്നു"
+        },
+        {
+          "number": 19,
+          "section": "role",
+          "title_en": "Developer handover",
+          "text_en": "Gives developers complete specifications and assets, and checks that the built screens match the design",
+          "title_ml": "ഡെവലപ്പർമാർക്ക് കൈമാറ്റം",
+          "text_ml": "ഡെവലപ്പർമാർക്ക് പൂർണ്ണമായ വിവരണങ്ങളും ഡിസൈൻ ഫയലുകളും നൽകുന്നു, നിർമ്മിച്ച സ്ക്രീനുകൾ ഡിസൈനുമായി യോജിക്കുന്നുണ്ടോ എന്ന് പരിശോധിക്കുന്നു"
+        },
+        {
+          "number": 20,
+          "section": "role",
+          "title_en": "Usability testing",
+          "text_en": "Tests designs with real users and improves them based on the findings",
+          "title_ml": "ഉപയോഗക്ഷമതാ പരിശോധന",
+          "text_ml": "യഥാർത്ഥ ഉപയോക്താക്കളെ ഉൾപ്പെടുത്തി ഡിസൈനുകൾ പരിശോധിക്കുന്നു, കണ്ടെത്തലുകൾ അനുസരിച്ച് മെച്ചപ്പെടുത്തുന്നു"
+        }
+      ]
+    },
+    {
+      "code": "help-desk",
+      "tab_label": "Help Desk",
+      "name": "Building Permit Help Desk Specialist",
+      "allows_empanelled": true,
+      "allows_on_role": false,
+      "questions": [
+        {
+          "number": 1,
+          "section": "common",
+          "title_en": "Attitude and ownership",
+          "text_en": "Takes responsibility, accepts feedback and follows work through without reminders",
+          "title_ml": "മനോഭാവവും ഉത്തരവാദിത്തബോധവും",
+          "text_ml": "ഉത്തരവാദിത്തം ഏറ്റെടുക്കുന്നു, അഭിപ്രായങ്ങൾ സ്വീകരിക്കുന്നു, ഓർമ്മിപ്പിക്കാതെ തന്നെ ജോലി പൂർത്തിയാക്കുന്നു"
+        },
+        {
+          "number": 2,
+          "section": "common",
+          "title_en": "Attendance and leave",
+          "text_en": "Is regular and punctual, plans leave ahead and hands over work. Sanctioned leave is not penalised",
+          "title_ml": "ഹാജരും അവധിയും",
+          "text_ml": "കൃത്യമായും സമയത്തും ഹാജരാകുന്നു, അവധി മുൻകൂട്ടി ആസൂത്രണം ചെയ്ത് ജോലി കൈമാറുന്നു. അനുവദിച്ച അവധിയുടെ പേരിൽ പോയിന്റ് കുറയ്ക്കരുത്"
+        },
+        {
+          "number": 3,
+          "section": "common",
+          "title_en": "Teamwork and communication",
+          "text_en": "Shares information, supports colleagues and raises problems early",
+          "title_ml": "കൂട്ടായ പ്രവർത്തനവും ആശയവിനിമയവും",
+          "text_ml": "വിവരങ്ങൾ പങ്കുവയ്ക്കുന്നു, സഹപ്രവർത്തകരെ സഹായിക്കുന്നു, പ്രശ്നങ്ങൾ നേരത്തെ അറിയിക്കുന്നു"
+        },
+        {
+          "number": 4,
+          "section": "common",
+          "title_en": "Integrity and data confidentiality",
+          "text_en": "Protects citizen data, credentials and source code, and follows office rules",
+          "title_ml": "സത്യസന്ധതയും ഡാറ്റയുടെ രഹസ്യസ്വഭാവവും",
+          "text_ml": "പൗരന്മാരുടെ വിവരങ്ങൾ, പാസ്‌വേഡുകൾ, സോഴ്സ് കോഡ് എന്നിവ സംരക്ഷിക്കുന്നു, ഓഫീസ് ചട്ടങ്ങൾ പാലിക്കുന്നു"
+        },
+        {
+          "number": 5,
+          "section": "common",
+          "title_en": "Working with the Agile team",
+          "text_en": "Brings field issues to the sprint team, helps set priorities and joins reviews when needed",
+          "title_ml": "എജൈൽ ടീമിനൊപ്പമുള്ള പ്രവർത്തനം",
+          "text_ml": "ഫീൽഡിലെ പ്രശ്നങ്ങൾ സ്പ്രിന്റ് ടീമിനെ അറിയിക്കുന്നു, മുൻഗണന നിശ്ചയിക്കാൻ സഹായിക്കുന്നു, ആവശ്യമുള്ളപ്പോൾ റിവ്യൂവിൽ പങ്കെടുക്കുന്നു"
+        },
+        {
+          "number": 6,
+          "section": "common",
+          "title_en": "Meeting commitments",
+          "text_en": "Responds to users and follows up on open issues within the agreed time",
+          "title_ml": "ഏറ്റെടുത്ത ജോലി പൂർത്തിയാക്കൽ",
+          "text_ml": "നിശ്ചിത സമയത്തിനുള്ളിൽ ഉപയോക്താക്കൾക്ക് മറുപടി നൽകുകയും തീരാത്ത പ്രശ്നങ്ങൾ പിന്തുടരുകയും ചെയ്യുന്നു"
+        },
+        {
+          "number": 7,
+          "section": "common",
+          "title_en": "Ticketing and documentation",
+          "text_en": "Records every call and issue with complete details, and keeps the status current",
+          "title_ml": "ടിക്കറ്റുകളും രേഖകളും",
+          "text_ml": "എല്ലാ കോളുകളും പ്രശ്നങ്ങളും പൂർണ്ണ വിവരങ്ങളോടെ രേഖപ്പെടുത്തുന്നു, അവയുടെ നില പുതുക്കി സൂക്ഷിക്കുന്നു"
+        },
+        {
+          "number": 8,
+          "section": "common",
+          "title_en": "Problem solving and field support",
+          "text_en": "Finds the real cause of a user's problem and gives a correct, workable solution",
+          "title_ml": "പ്രശ്നപരിഹാരവും ഫീൽഡ് പിന്തുണയും",
+          "text_ml": "ഉപയോക്താവിന്റെ പ്രശ്നത്തിന്റെ യഥാർത്ഥ കാരണം കണ്ടെത്തി ശരിയായതും പ്രായോഗികവുമായ പരിഹാരം നൽകുന്നു"
+        },
+        {
+          "number": 9,
+          "section": "common",
+          "title_en": "Module domain knowledge",
+          "text_en": "Understands the rules, workflow, fees and exceptions of the assigned module",
+          "title_ml": "മൊഡ്യൂൾ വിഷയത്തിലെ അറിവ്",
+          "text_ml": "ചുമതലയുള്ള മൊഡ്യൂളിന്റെ ചട്ടങ്ങൾ, പ്രവർത്തനക്രമം, ഫീസ്, ഇളവുകളും പ്രത്യേക സാഹചര്യങ്ങളും എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 10,
+          "section": "common",
+          "title_en": "Knowledge of K-SMART",
+          "text_en": "Understands the platform, its user roles and how this module links to others",
+          "title_ml": "K-SMART സംബന്ധിച്ച അറിവ്",
+          "text_ml": "പ്ലാറ്റ്ഫോം, ഉപയോക്താക്കളുടെ ചുമതലകൾ, ഈ മൊഡ്യൂളിന് മറ്റുള്ളവയുമായുള്ള ബന്ധം എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 11,
+          "section": "common",
+          "title_en": "Local government concepts",
+          "text_en": "Understands the Panchayat Raj and Municipality Acts, office roles, file flow and citizen services as they affect the work",
+          "title_ml": "തദ്ദേശ സ്വയംഭരണ ആശയങ്ങൾ",
+          "text_ml": "ജോലിയുമായി ബന്ധപ്പെട്ട പഞ്ചായത്ത് രാജ്, മുനിസിപ്പാലിറ്റി നിയമങ്ങൾ, ഓഫീസ് ചുമതലകൾ, ഫയൽ നീക്കം, പൗരസേവനങ്ങൾ എന്നിവ മനസ്സിലാക്കുന്നു"
+        },
+        {
+          "number": 12,
+          "section": "common",
+          "title_en": "Learning and initiative",
+          "text_en": "Learns new skills, suggests improvements and uses AI tools responsibly",
+          "title_ml": "പഠനവും മുൻകൈയും",
+          "text_ml": "പുതിയ കഴിവുകൾ പഠിക്കുന്നു, മെച്ചപ്പെടുത്തലുകൾ നിർദ്ദേശിക്കുന്നു, AI ടൂളുകൾ ഉത്തരവാദിത്തത്തോടെ ഉപയോഗിക്കുന്നു"
+        },
+        {
+          "number": 13,
+          "section": "role",
+          "title_en": "Building rules",
+          "text_en": "Knows the Kerala Panchayat and Municipality Building Rules and keeps up with amendments and orders",
+          "title_ml": "കെട്ടിട നിർമ്മാണ ചട്ടങ്ങൾ",
+          "text_ml": "കേരള പഞ്ചായത്ത്, മുനിസിപ്പാലിറ്റി കെട്ടിട നിർമ്മാണ ചട്ടങ്ങൾ അറിയാം, ഭേദഗതികളും ഉത്തരവുകളും ശ്രദ്ധിച്ച് പിന്തുടരുന്നു"
+        },
+        {
+          "number": 14,
+          "section": "role",
+          "title_en": "Permit application process",
+          "text_en": "Knows every step in K-SMART, from application, scrutiny and fees to permit, completion and occupancy",
+          "title_ml": "പെർമിറ്റ് അപേക്ഷാ നടപടിക്രമം",
+          "text_ml": "അപേക്ഷ, പരിശോധന, ഫീസ് മുതൽ പെർമിറ്റ്, പൂർത്തീകരണം, ഒക്യുപൻസി വരെ K-SMART-ലെ എല്ലാ ഘട്ടങ്ങളും അറിയാം"
+        },
+        {
+          "number": 15,
+          "section": "role",
+          "title_en": "Plan and document checks",
+          "text_en": "Helps users find and correct errors in drawings, file formats and supporting documents",
+          "title_ml": "പ്ലാൻ, രേഖ പരിശോധന",
+          "text_ml": "ഡ്രോയിംഗുകൾ, ഫയൽ ഫോർമാറ്റുകൾ, അനുബന്ധ രേഖകൾ എന്നിവയിലെ പിശകുകൾ കണ്ടെത്തി തിരുത്താൻ ഉപയോക്താക്കളെ സഹായിക്കുന്നു"
+        },
+        {
+          "number": 16,
+          "section": "role",
+          "title_en": "Guiding users",
+          "text_en": "Gives accurate, step-by-step guidance to citizens, licensees and local body officials",
+          "title_ml": "ഉപയോക്താക്കൾക്കുള്ള മാർഗ്ഗനിർദ്ദേശം",
+          "text_ml": "പൗരന്മാർക്കും ലൈസൻസികൾക്കും തദ്ദേശ സ്ഥാപന ഉദ്യോഗസ്ഥർക്കും കൃത്യമായി, ഘട്ടം ഘട്ടമായി മാർഗ്ഗനിർദ്ദേശം നൽകുന്നു"
+        },
+        {
+          "number": 17,
+          "section": "role",
+          "title_en": "Ticket handling and escalation",
+          "text_en": "Resolves issues at first contact where possible, and sends the rest to the right team with full details",
+          "title_ml": "ടിക്കറ്റ് കൈകാര്യവും എസ്കലേഷനും",
+          "text_ml": "കഴിയുന്നത്ര പ്രശ്നങ്ങൾ ആദ്യ ബന്ധപ്പെടലിൽ തന്നെ പരിഹരിക്കുന്നു, ബാക്കിയുള്ളവ പൂർണ്ണ വിവരങ്ങളോടെ ശരിയായ ടീമിന് കൈമാറുന്നു"
+        },
+        {
+          "number": 18,
+          "section": "role",
+          "title_en": "Polite and clear communication",
+          "text_en": "Listens patiently, stays calm with upset users and explains clearly in Malayalam and English",
+          "title_ml": "മാന്യവും വ്യക്തവുമായ ആശയവിനിമയം",
+          "text_ml": "ക്ഷമയോടെ കേൾക്കുന്നു, അസ്വസ്ഥരായ ഉപയോക്താക്കളോട് ശാന്തമായി പെരുമാറുന്നു, മലയാളത്തിലും ഇംഗ്ലീഷിലും വ്യക്തമായി വിശദീകരിക്കുന്നു"
+        },
+        {
+          "number": 19,
+          "section": "role",
+          "title_en": "Issue analysis and feedback",
+          "text_en": "Notices repeated problems and suggests improvements to the building permit module",
+          "title_ml": "പ്രശ്ന വിശകലനവും നിർദ്ദേശങ്ങളും",
+          "text_ml": "ആവർത്തിക്കുന്ന പ്രശ്നങ്ങൾ തിരിച്ചറിയുന്നു, ബിൽഡിംഗ് പെർമിറ്റ് മൊഡ്യൂൾ മെച്ചപ്പെടുത്താൻ നിർദ്ദേശങ്ങൾ നൽകുന്നു"
+        },
+        {
+          "number": 20,
+          "section": "role",
+          "title_en": "User training and help material",
+          "text_en": "Trains users well and keeps FAQs, guides and videos correct and current",
+          "title_ml": "ഉപയോക്തൃ പരിശീലനവും സഹായ സാമഗ്രികളും",
+          "text_ml": "ഉപയോക്താക്കൾക്ക് നല്ല പരിശീലനം നൽകുന്നു; പതിവ് ചോദ്യങ്ങൾ, ഗൈഡുകൾ, വീഡിയോകൾ എന്നിവ കൃത്യമായും പുതുക്കിയും സൂക്ഷിക്കുന്നു"
+        }
+      ]
+    }
+  ]
+}

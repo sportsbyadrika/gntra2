@@ -1,0 +1,12 @@
+# Used when the whole project sits inside the web folder (common on cPanel).
+# Every request is passed to public/, so no other folder can be opened.
+Options -Indexes
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    # Let cPanel AutoSSL verify the domain
+    RewriteRule ^\.well-known/ - [L]
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
+<IfModule !mod_rewrite.c>
+    Require all denied
+</IfModule>

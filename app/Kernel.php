@@ -1,0 +1,179 @@
+<?php
+declare(strict_types=1);
+
+namespace App;
+
+use App\Controllers\Account;
+use App\Controllers\Admin;
+use App\Controllers\Lead;
+
+final class Kernel
+{
+    /** access: guest (signed out), any (signed in), lead, admin, open (everyone) */
+    private const ROUTES = [
+        ['GET',  '/',                                   [Account::class, 'home'],          'open'],
+        ['GET',  '/login',                              [Account::class, 'loginForm'],     'guest'],
+        ['POST', '/login',                              [Account::class, 'login'],         'guest'],
+        ['GET',  '/setup',                              [Account::class, 'setupForm'],     'guest'],
+        ['POST', '/setup',                              [Account::class, 'setup'],         'guest'],
+        ['POST', '/logout',                             [Account::class, 'logout'],        'any'],
+        ['GET',  '/password',                           [Account::class, 'passwordForm'],  'any'],
+        ['POST', '/password',                           [Account::class, 'password'],      'any'],
+        ['POST', '/session/keep-alive',                 [Account::class, 'keepAlive'],     'any'],
+        ['GET',  '/session/token',                      [Account::class, 'token'],         'any'],
+
+        ['GET',  '/dashboard',                          [Lead::class, 'dashboard'],        'lead'],
+        ['GET',  '/modules',                            [Lead::class, 'modules'],          'lead'],
+        ['POST', '/modules',                            [Lead::class, 'addModule'],        'lead'],
+        ['POST', '/modules/{id}',                       [Lead::class, 'renameModule'],     'lead'],
+        ['POST', '/modules/{id}/delete',                [Lead::class, 'deleteModule'],     'lead'],
+        ['POST', '/modules/{id}/sub-modules',           [Lead::class, 'addSubModule'],     'lead'],
+        ['POST', '/sub-modules/{id}',                   [Lead::class, 'updateSubModule'],  'lead'],
+        ['POST', '/sub-modules/{id}/delete',            [Lead::class, 'deleteSubModule'],  'lead'],
+        ['GET',  '/personnel/new',                      [Lead::class, 'newPerson'],        'lead'],
+        ['POST', '/personnel',                          [Lead::class, 'addPerson'],        'lead'],
+        ['GET',  '/personnel/{id}/edit',                [Lead::class, 'editPerson'],       'lead'],
+        ['POST', '/personnel/{id}',                     [Lead::class, 'updatePerson'],     'lead'],
+        ['POST', '/personnel/{id}/delete',              [Lead::class, 'deletePerson'],     'lead'],
+        ['GET',  '/personnel/{id}/assessment',          [Lead::class, 'assessment'],       'lead'],
+        ['POST', '/personnel/{id}/assessment/answer',   [Lead::class, 'saveAnswer'],       'lead'],
+        ['POST', '/personnel/{id}/assessment/remark',   [Lead::class, 'saveRemark'],       'lead'],
+        ['POST', '/personnel/{id}/submit',              [Lead::class, 'submit'],           'lead'],
+        ['POST', '/submit-completed',                   [Lead::class, 'submitCompleted'],  'lead'],
+
+        ['GET',  '/admin',                              [Admin::class, 'dashboard'],       'admin'],
+        ['GET',  '/admin/users',                        [Admin::class, 'users'],           'admin'],
+        ['GET',  '/admin/users/new',                    [Admin::class, 'newUser'],         'admin'],
+        ['POST', '/admin/users',                        [Admin::class, 'addUser'],         'admin'],
+        ['GET',  '/admin/users/{id}/edit',              [Admin::class, 'editUser'],        'admin'],
+        ['POST', '/admin/users/{id}',                   [Admin::class, 'updateUser'],      'admin'],
+        ['POST', '/admin/users/{id}/reset-password',    [Admin::class, 'resetPassword'],   'admin'],
+        ['GET',  '/admin/personnel',                    [Admin::class, 'personnel'],       'admin'],
+        ['GET',  '/admin/personnel/export',             [Admin::class, 'exportList'],      'admin'],
+        ['GET',  '/admin/personnel/{id}',               [Admin::class, 'assessment'],      'admin'],
+        ['POST', '/admin/personnel/{id}/review',        [Admin::class, 'review'],          'admin'],
+        ['POST', '/admin/personnel/{id}/reopen',        [Admin::class, 'reopen'],          'admin'],
+        ['GET',  '/admin/settings',                     [Admin::class, 'settings'],        'admin'],
+        ['POST', '/admin/settings',                     [Admin::class, 'saveSettings'],    'admin'],
+        ['GET',  '/admin/export-all',                   [Admin::class, 'exportAll'],       'admin'],
+        ['POST', '/admin/erase',                        [Admin::class, 'erase'],           'admin'],
+        ['GET',  '/admin/activity',                     [Admin::class, 'activity'],        'admin'],
+    ];
+
+    public static function run(): void
+    {
+        try {
+            self::headers();
+            if (config('force_https', true) && !is_https()) {
+                $host = preg_replace('/[^A-Za-z0-9.\-:]/', '', (string) ($_SERVER['HTTP_HOST'] ?? ''));
+                header('Location: https://' . $host . ($_SERVER['REQUEST_URI'] ?? '/'), true, 301);
+                return;
+            }
+            Auth::start();
+            self::dispatch();
+        } catch (HttpError $x) {
+            self::fail($x->status, $x->getMessage());
+        } catch (\Throwable $t) {
+            error_log((string) $t);
+            $detail = 'Something went wrong on the server. Please try again. If it continues, inform the administrator.';
+            try {
+                $detail = config('debug', false) ? (string) $t : $detail;
+            } catch (\Throwable) {
+                $detail = 'The site is not set up yet.';
+            }
+            self::fail(500, $detail);
+        }
+    }
+
+    private static function headers(): void
+    {
+        header_remove('X-Powered-By');
+        header("Content-Security-Policy: default-src 'self'; img-src 'self' data:; object-src 'none'; frame-ancestors 'none'; base-uri 'self'; form-action 'self'");
+        header('X-Frame-Options: DENY');
+        header('X-Content-Type-Options: nosniff');
+        header('Referrer-Policy: same-origin');
+        header('X-Robots-Tag: noindex, nofollow');
+        header('Cache-Control: no-store');
+        header('Content-Type: text/html; charset=utf-8');
+        if (is_https()) {
+            header('Strict-Transport-Security: max-age=15552000');
+        }
+    }
+
+    private static function dispatch(): void
+    {
+        $path = rawurldecode((string) parse_url($_SERVER['REQUEST_URI'] ?? '/', PHP_URL_PATH));
+        $path = '/' . trim(substr($path, strlen(base_path())), '/');
+        $method = $_SERVER['REQUEST_METHOD'] === 'HEAD' ? 'GET' : $_SERVER['REQUEST_METHOD'];
+        $known = false;
+
+        foreach (self::ROUTES as [$verb, $pattern, $handler, $access]) {
+            $regex = '#^' . str_replace('{id}', '(\d{1,9})', $pattern) . '$#D';
+            if (!preg_match($regex, $path, $m)) {
+                continue;
+            }
+            $known = true;
+            if ($verb !== $method) {
+                continue;
+            }
+            self::guard($access, $path);
+            if ($method === 'POST') {
+                Auth::checkCsrf();
+            }
+            [$class, $action] = $handler;
+            $class::$action(...array_map('intval', array_slice($m, 1)));
+            return;
+        }
+        throw new HttpError($known ? 405 : 404, $known ? 'This action is not available here.' : '');
+    }
+
+    private static function guard(string $access, string $path): void
+    {
+        $user = Auth::user();
+        if ($access === 'open') {
+            return;
+        }
+        if ($access === 'guest') {
+            if ($user) {
+                redirect('/');
+            }
+            return;
+        }
+        if (!$user) {
+            if (self::wantsJson()) {
+                throw new HttpError(401, 'You are signed out. Sign in again in another tab, then press Retry.');
+            }
+            redirect('/login');
+        }
+        if ($user['must_change_password'] && !in_array($path, ['/password', '/logout'], true)) {
+            redirect('/password');
+        }
+        if (($access === 'admin' && $user['role'] !== 'admin') || ($access === 'lead' && $user['role'] !== 'lead')) {
+            throw new HttpError(404);
+        }
+    }
+
+    private static function wantsJson(): bool
+    {
+        return str_contains($_SERVER['HTTP_ACCEPT'] ?? '', 'application/json');
+    }
+
+    private static function fail(int $status, string $message): void
+    {
+        while (ob_get_level() > 0) {
+            ob_end_clean();
+        }
+        $titles = [401 => 'Signed out', 404 => 'Page not found', 405 => 'Not available', 409 => 'Already submitted', 403 => 'Page expired', 422 => 'Please check the details', 500 => 'Something went wrong'];
+        $title = $titles[$status] ?? 'Request not accepted';
+        $message = $message !== '' ? $message : 'The page does not exist, or you do not have access to it.';
+        if (self::wantsJson()) {
+            json_out(['ok' => false, 'message' => $message], $status);
+        }
+        http_response_code($status);
+        try {
+            View::show('error', ['title' => $title, 'message' => $message], 'plain');
+        } catch (\Throwable) {
+            echo '<!doctype html><meta charset="utf-8"><title>' . e($title) . '</title><h1>' . e($title) . '</h1><p>' . e($message) . '</p>';
+        }
+    }
+}

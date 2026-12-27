@@ -1,0 +1,10 @@
+/config/config.php
+/node_modules/
+/storage/logs/*
+!/storage/logs/.gitkeep
+/docs/theme-reference.png
+*.sql.gz
+/backups/
+/exports/
+.DS_Store
+error_log

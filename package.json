@@ -1,0 +1,14 @@
+{
+  "name": "performance-evaluation",
+  "private": true,
+  "description": "Needed only on your own computer, to rebuild the CSS after changing the design.",
+  "scripts": {
+    "css": "tailwindcss -i resources/app.css -o public/assets/app.css --minify",
+    "css:watch": "tailwindcss -i resources/app.css -o public/assets/app.css --watch"
+  },
+  "devDependencies": {
+    "@fontsource-variable/inter": "^5.0.0",
+    "@fontsource-variable/noto-sans-malayalam": "^5.0.0",
+    "tailwindcss": "^3.4.19"
+  }
+}

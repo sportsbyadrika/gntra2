@@ -1,0 +1,76 @@
+# Confidential Performance Evaluation
+
+A web application for team leads to record confidential performance assessments, and for an admin to follow the progress. Plain PHP and MySQL, made for cPanel hosting. No `.php` appears in any address.
+
+- **Admin:** creates team leads, sees the status of every entry, reviews scores, reopens an assessment, exports and erases the data.
+- **Team lead:** adds modules, sub-modules with their leads, and personnel, then assesses each person with 20 questions in English and Malayalam. A submitted assessment is locked.
+
+## Requirements
+
+- PHP 8.1 or later with `pdo_mysql` and `mbstring`
+- MySQL 8, or MariaDB 10.6 or later
+- Apache or LiteSpeed with `.htaccess` support (normal on cPanel)
+- HTTPS (cPanel AutoSSL is enough)
+
+## Install on cPanel
+
+1. **Subdomain:** in *Domains*, create one, for example `evaluation.yourdomain.com`. Note its document root folder.
+2. **SSL:** in *SSL/TLS Status*, run AutoSSL and wait until the subdomain shows a valid certificate.
+3. **PHP version:** in *MultiPHP Manager*, choose PHP 8.1 or later for the subdomain.
+4. **Database:** in *MySQL Databases*, create a database and a user with a strong password, and give the user *All Privileges* on that database.
+5. **Tables and questions:** open *phpMyAdmin*, select the new database, choose *Import*, and import `database/install.sql`.
+6. **Files:** put the project files in the document root, in one of these ways:
+   - *Git Version Control* > *Create*, with this repository's address and the document root as the path (the folder must be empty).
+   - Download the repository as a ZIP from GitHub, upload it in *File Manager*, and extract it. Move the contents so that `.htaccess`, `app` and `public` are directly inside the document root. Turn on *Show Hidden Files* to see `.htaccess`.
+7. **Better, if your hosting allows it:** set the document root of the subdomain to the project's `public` folder. If not, the main `.htaccess` already blocks every other folder.
+8. **Configuration:** in *File Manager*, copy `config/config.example.php` to `config/config.php`. Fill in the database details, and type a long random text (20 characters or more) as `setup_key`. Set the file permission to 600.
+9. **First admin:** open `https://evaluation.yourdomain.com/setup`, enter the setup key and create your account. The page then stops working. Empty `setup_key` in `config.php` afterwards.
+10. **Settings:** sign in, open *Settings*, and enter your name, designation and contact (they appear in the login disclaimer), the assessment period and the last date.
+11. **Check:** open `https://evaluation.yourdomain.com/config/config.php`. It must show "Page not found".
+
+If a page shows "Something went wrong", read `storage/logs/app.log` in File Manager. The `storage/logs` folder must be writable (permission 755).
+
+## Daily use
+
+1. Admin adds a team lead and sends the temporary password privately. It is shown only once.
+2. The team lead sets a new password, then adds a module, sub-modules with leads, and personnel.
+3. Each answer is saved at once. **Pending** means nothing is saved, **Ongoing** means something is saved, **Submitted** means locked.
+4. If a mistake is found after submission, the admin can reopen that assessment and must give a reason.
+
+| Category | Roles allowed |
+| --- | --- |
+| Empanelled | Software, Mobile, Data, UI-UX, Help Desk |
+| On-role (part evaluation, not for any promotion) | Software, Mobile, QA, Data |
+
+Total = points ÷ (5 × questions scored, leaving out NA) × 100. Grades: A+ from 90, A from 75, B from 60, C from 45, D below 45.
+
+## Update
+
+Update the files (*Git Version Control* > *Manage* > *Pull or Deploy*, or upload again). Do not replace `config/config.php`. If the questions changed, import `database/install.sql` again. It never changes staff data.
+
+If the repository is private, cPanel needs an SSH deploy key to pull from GitHub. Uploading the ZIP works without one.
+
+## Backup and end of use
+
+- **Backup:** export the database from phpMyAdmin, protect the file with a password (for example an encrypted 7-Zip archive), and keep it off the server. Never put it in this repository.
+- **When the work is over:** *Settings* > *Download all data*, then *Erase all data*. Also delete old database backups in cPanel, then remove the subdomain and the database.
+
+## Development
+
+```
+cp config/config.example.php config/config.php   # set force_https to false
+npm install
+npm run css                                       # after changing the design
+php bin/build-install-sql.php                     # after changing docs/questions.json
+php tests/run.php http://localhost:8080           # ERASES the database; its name must end in "test"
+```
+
+| Folder | Contents |
+| --- | --- |
+| `public/` | The only folder open to the web: router entry, CSS, JavaScript, fonts |
+| `app/` | Router, sign-in, scoring, assessments, controllers |
+| `views/` | Pages |
+| `database/` | `schema.sql` (tables) and `install.sql` (tables, roles and questions) |
+| `docs/questions.json` | The questions in English and Malayalam |
+
+Fonts: Inter and Noto Sans Malayalam, both under the SIL Open Font License 1.1.

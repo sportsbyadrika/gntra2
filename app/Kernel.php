@@ -79,10 +79,28 @@ final class Kernel
             try {
                 $detail = config('debug', false) ? (string) $t : $detail;
             } catch (\Throwable) {
-                $detail = 'The site is not set up yet.';
+                $detail = 'The site is not set up yet: config/config.php is missing or has a mistake in it.';
+            }
+            if ($t instanceof \PDOException) {
+                $detail = self::databaseHint($t) ?? $detail;
             }
             self::fail(500, $detail);
         }
+    }
+
+    /** Names a setup problem without showing any database name, user or password. */
+    private static function databaseHint(\PDOException $x): ?string
+    {
+        $code = (int) ($x->errorInfo[1] ?? $x->getCode());
+        return match (true) {
+            str_contains($x->getMessage(), 'could not find driver') => 'Database problem: the pdo_mysql extension is not switched on for this PHP version.',
+            in_array($code, [1045, 1698], true) => 'Database problem (1045): the user name or password in config/config.php is not correct.',
+            $code === 1044 => 'Database problem (1044): the user has not been given access to the database, or the database name is not correct.',
+            $code === 1049 => 'Database problem (1049): the database name in config/config.php is not correct.',
+            in_array($code, [2002, 2005], true) => 'Database problem (2002): the database server cannot be reached. The host in config/config.php is normally localhost.',
+            in_array($code, [1146, 1054], true) => 'Database problem (1146): the tables are missing. Import database/install.sql in phpMyAdmin.',
+            default => null,
+        };
     }
 
     private static function headers(): void

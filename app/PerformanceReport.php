@@ -9,6 +9,15 @@ namespace App;
  */
 final class PerformanceReport
 {
+    /** The team leader score is a percentage. */
+    private const LEAD_MARKS = 100;
+
+    public const MISSING = [
+        'lead' => 'Team leader score not submitted',
+        'exam' => 'Exam result not entered',
+        'any'  => 'Either one missing',
+    ];
+
     /** Same spelling apart from capitals, dots and spaces. */
     private static function plain(string $name): string
     {
@@ -51,8 +60,8 @@ final class PerformanceReport
     }
 
     /**
-     * @param array<string,string> $f q and category
-     * @return array{rows: array[], exams: array[], unmatched: array[]}
+     * @param array<string,string> $f q, category and missing (a key of MISSING)
+     * @return array{rows: array[], exams: array[], unmatched: array[], marks: float} marks is the highest possible total
      */
     public static function build(array $f): array
     {
@@ -62,13 +71,31 @@ final class PerformanceReport
         foreach (Db::all('SELECT employee_id, exam_id, SUM(marks) AS total FROM exam_scores GROUP BY employee_id, exam_id') as $s) {
             $scores[$s['employee_id']][$s['exam_id']] = $s['total'];
         }
+        $exams = Db::all('SELECT id, name, total_marks FROM exams ORDER BY created_at, id');
         $rows = Db::all("SELECT e.* FROM employees e WHERE $where ORDER BY e.name, e.id", $params);
         foreach ($rows as &$r) {
             $r['entries'] = $matched[$r['id']] ?? [];
             $totals = array_map(floatval(...), array_column($r['entries'], 'total'));
             $r['average'] = $totals ? round(array_sum($totals) / count($totals), 1) : null;
             $r['exams'] = $scores[$r['id']] ?? [];
+            $noLead = !$totals;
+            // With several exams, one that is not entered is enough.
+            $noExam = !$exams || count($r['exams']) < count($exams);
+            $r['incomplete'] = $noLead || $noExam;
+            $r['total'] = $noLead && !$r['exams'] ? null : round((float) $r['average'] + array_sum(array_map(floatval(...), $r['exams'])), 2);
+            $r['show'] = match ($f['missing'] ?? '') {
+                'lead'  => $noLead,
+                'exam'  => $noExam,
+                'any'   => $noLead || $noExam,
+                default => true,
+            };
         }
-        return ['rows' => $rows, 'exams' => Db::all('SELECT id, name, total_marks FROM exams ORDER BY created_at, id'), 'unmatched' => $unmatched];
+        unset($r);
+        return [
+            'rows'      => array_values(array_filter($rows, static fn ($r) => $r['show'])),
+            'exams'     => $exams,
+            'unmatched' => $unmatched,
+            'marks'     => self::LEAD_MARKS + array_sum(array_map(floatval(...), array_column($exams, 'total_marks'))),
+        ];
     }
 }

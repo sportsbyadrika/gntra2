@@ -17,7 +17,8 @@ final class Reports
 
     private static function filters(): array
     {
-        return ['category' => query('category'), 'q' => query('q')];
+        $missing = query('missing');
+        return ['category' => query('category'), 'missing' => isset(PerformanceReport::MISSING[$missing]) ? $missing : '', 'q' => query('q')];
     }
 
     public static function performance(): void
@@ -32,6 +33,7 @@ final class Reports
             'rows'      => array_slice($report['rows'], ($page - 1) * 50, 50),
             'exams'     => $report['exams'],
             'unmatched' => $report['unmatched'],
+            'marks'     => $report['marks'],
             'filters'   => $f,
             'found'     => $found,
             'page'      => $page,
@@ -43,17 +45,21 @@ final class Reports
     {
         audit('exported', 'Employees performance result');
         $report = PerformanceReport::build(self::filters());
-        $header = ['Name', 'Employee ID', 'Category', 'Team leader score', 'Number of entries', 'Team leaders', 'Note'];
+        $header = ['Name', 'Employee ID', 'Category', 'Team leaders', 'Number of entries', 'Note', 'Team leader score (100)'];
         foreach ($report['exams'] as $x) {
             $header[] = "{$x['name']} (" . fmt_marks($x['total_marks']) . ')';
         }
+        $header[] = 'Total (' . fmt_marks($report['marks']) . ')';
         $rows = [];
         foreach ($report['rows'] as $r) {
             $rows[] = [
-                $r['name'], $r['employee_code'], category_label($r['category']), fmt_score($r['average']), count($r['entries']),
+                $r['name'], $r['employee_code'], category_label($r['category']),
                 implode('; ', array_map(static fn ($p) => $p['lead_name'] . ' (' . fmt_score($p['total']) . ')', $r['entries'])),
-                in_array(true, array_column($r['entries'], 'by_name'), true) ? 'Matched by name' : '',
+                count($r['entries']),
+                implode('; ', array_filter([in_array(true, array_column($r['entries'], 'by_name'), true) ? 'Matched by name' : '', $r['incomplete'] ? 'Incomplete' : ''])),
+                fmt_score($r['average']),
                 ...array_map(static fn ($x) => fmt_marks($r['exams'][$x['id']] ?? null), $report['exams']),
+                fmt_marks($r['total']),
             ];
         }
         Csv::send('employees-performance-result', $header, $rows);

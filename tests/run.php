@@ -383,7 +383,12 @@ check('several entries show the average and the count', str_contains($text, '75.
 check('entry without ID is matched by name, unknown one is listed', $admin->has('Matched by name') && str_contains($text, 'not in this report: ') && $admin->has('Unknown Person'));
 check('employee without scores is still listed', $admin->has('Anu <b>') && !str_contains($admin->body, 'Anu <b>') && $admin->has('Not submitted'));
 $csv = $admin->get('/admin/reports/performance/export')->body;
-check('report export', str_contains($csv, '"Binu K",E2,Empanelled,75.3,2,"Lead Alpha (80.0); Lead Beta (70.5)",,30,') && str_contains($csv, 'Chandran,E3,"On-role (IKM Employees)",66.0,1,"Lead Beta (66.0)","Matched by name",,20.5'), $csv);
+check('report export', str_contains($csv, '"Binu K",E2,Empanelled,"Lead Alpha (80.0); Lead Beta (70.5)",2,Incomplete,75.3,30,,105.3') && str_contains($csv, 'Chandran,E3,"On-role (IKM Employees)","Lead Beta (66.0)",1,"Matched by name; Incomplete",66.0,,20.5,86.5'), $csv);
+Db::run('INSERT INTO exam_scores (exam_id, employee_id, series, marks, entered_by, entered_at) VALUES (?,?,1,5,?,NOW())', [$xb, $ids['001'], $oId]);
+$missing = static fn (string $v) => $admin->get("/admin/reports/performance?missing=$v");
+check('filter for a missing team leader score', $missing('lead')->has('Anu <b>') && !$admin->has('Binu K') && !$admin->has('>E3<'));
+check('filter for a missing exam result', $missing('exam')->has('Binu K') && $admin->has('>E3<') && !$admin->has('>001<') && $missing('any')->has('>001<'));
+check('filter also applies to the export', !str_contains($admin->get('/admin/reports/performance/export?missing=lead')->body, 'Binu K'));
 check('report filter', $admin->get('/admin/reports/performance?q=E3')->has('Chandran') && !$admin->has('Binu K'));
 check('others cannot open reports', $o->get('/admin/reports/performance')->status === 404 && $a->get('/admin/reports')->status === 404);
 

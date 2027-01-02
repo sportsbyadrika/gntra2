@@ -49,7 +49,7 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 
 ### Reports
 
-*Reports* > *Employees performance result* lists every employee in the master with the team leader score, the team leader and the written exam results, and exports them to CSV. Only submitted assessments count. Several entries for one employee are averaged and their number is shown. The score is the team leader's own total, not the final score from the admin review.
+*Reports* > *Employees performance result* lists every employee in the master with the team leader score, the team leader and the written exam results, and exports them to CSV. Only submitted assessments count. Several entries for one employee are averaged and their number is shown. The score is the team leader's own total, not the final score from the admin review. The total adds the team leader score (out of 100) and the marks of all exams, and is marked *Incomplete* while any of them is missing. A filter lists the employees whose team leader score or exam result is missing.
 
 Assessments are matched to the employee master by employee ID. If the ID is empty or not in the master, they are matched by name and category when exactly one employee fits, and marked *Matched by name*. The rest are listed above the report.
 

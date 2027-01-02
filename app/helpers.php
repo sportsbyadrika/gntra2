@@ -198,6 +198,7 @@ function icon(string $name, string $class = 'h-4 w-4'): string
         'right'    => '<path d="M9 6l6 6-6 6"/>',
         'id-card'  => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11" r="2"/><path d="M5.500 16c0-2 1.300-2.500 3-2.500s3 .5 3 2.500M14.500 10H18M14.500 14H18"/>',
         'exam'     => '<path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v4H9zM8.500 14l2.500 2.500 4.500-4.500"/>',
+        'report'   => '<path d="M4 4v16h16M8 16v-4M12 16V8M16 16v-6"/>',
         'plus'     => '<path d="M12 5v14M5 12h14"/>',
         'logout'   => '<path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M16 8l4 4-4 4M20 12H9"/>',
     ];

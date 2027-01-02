@@ -47,7 +47,11 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 4. The official opens the exam, types the marks of each series and presses *Save scores*. The total is calculated. Officials can correct saved marks, and every correction is kept in *Activity*.
 5. Admin sees and exports the scores from *Exams* > *View scores*.
 
-The employee list is separate from the personnel added by team leads.
+### Reports
+
+*Reports* > *Employees performance result* lists every employee in the master with the team leader score, the team leader and the written exam results, and exports them to CSV. Only submitted assessments count. Several entries for one employee are averaged and their number is shown. The score is the team leader's own total, not the final score from the admin review.
+
+Assessments are matched to the employee master by employee ID. If the ID is empty or not in the master, they are matched by name and category when exactly one employee fits, and marked *Matched by name*. The rest are listed above the report.
 
 | Category | Roles allowed |
 | --- | --- |

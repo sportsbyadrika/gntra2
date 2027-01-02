@@ -3,7 +3,7 @@ $user = App\Auth::user();
 $isAdmin = App\Auth::isAdmin();
 $isOfficial = $user['role'] === 'official';
 $menu = match ($user['role']) {
-    'admin' => [['dashboard', '/admin', 'home', 'Dashboard'], ['users', '/admin/users', 'user-add', 'Team leads'], ['personnel', '/admin/personnel', 'list', 'Personnel'], ['officials', '/admin/officials', 'users', 'Officials'], ['employees', '/admin/employees', 'id-card', 'Employees'], ['exams', '/admin/exams', 'exam', 'Exams'], ['activity', '/admin/activity', 'clock', 'Activity']],
+    'admin' => [['dashboard', '/admin', 'home', 'Dashboard'], ['users', '/admin/users', 'user-add', 'Team leads'], ['personnel', '/admin/personnel', 'list', 'Personnel'], ['officials', '/admin/officials', 'users', 'Officials'], ['employees', '/admin/employees', 'id-card', 'Employees'], ['exams', '/admin/exams', 'exam', 'Exams'], ['reports', '/admin/reports', 'report', 'Reports'], ['activity', '/admin/activity', 'clock', 'Activity']],
     'official' => [['exams', '/exams', 'exam', 'Written exams']],
     default => [['dashboard', '/dashboard', 'home', 'Dashboard'], ['modules', '/modules', 'layers', 'Modules'], ['person', '/personnel/new', 'user-add', 'Add personnel']],
 };
@@ -31,18 +31,18 @@ $nav ??= '';
             <span class="block truncate text-[11px] text-slate-500">Project: <?= e(setting('project_name')) ?></span>
         </span>
     </a>
-    <nav class="hidden items-center gap-1 lg:flex" aria-label="Main">
+    <nav class="hidden items-center gap-1 <?= $isAdmin ? 'xl:flex' : 'lg:flex' ?>" aria-label="Main">
         <?php foreach ($menu as [$key, $path, , $label]): ?>
             <a href="<?= e(url($path)) ?>" class="rounded-md px-2.5 py-1.5 text-[13px] font-medium <?= $nav === $key ? 'bg-blue-50 text-blue-600' : 'text-slate-700 hover:bg-slate-50' ?>"<?= $nav === $key ? ' aria-current="page"' : '' ?>><?= e($label) ?></a>
         <?php endforeach ?>
     </nav>
     <?php if (!$isOfficial): ?>
-    <form method="get" action="<?= e(url($isAdmin ? '/admin/personnel' : '/dashboard')) ?>" class="relative ml-auto hidden md:block <?= $isAdmin ? 'lg:hidden xl:block' : '' ?>" role="search">
+    <form method="get" action="<?= e(url($isAdmin ? '/admin/personnel' : '/dashboard')) ?>" class="relative ml-auto hidden md:block" role="search">
         <span class="pointer-events-none absolute left-2.5 top-2 text-slate-400"><?= icon('search', 'h-3.5 w-3.5') ?></span>
-        <input name="q" type="search" class="h-7 w-52 rounded-md border border-slate-200 bg-slate-100 pl-8 pr-2 text-[13px] placeholder:text-slate-500" placeholder="Search personnel..." aria-label="Search personnel">
+        <input name="q" type="search" class="h-7 w-52 <?= $isAdmin ? 'xl:w-40 2xl:w-52' : '' ?> rounded-md border border-slate-200 bg-slate-100 pl-8 pr-2 text-[13px] placeholder:text-slate-500" placeholder="Search personnel..." aria-label="Search personnel">
     </form>
     <?php endif ?>
-    <details class="user-menu relative ml-auto <?= $isAdmin ? 'md:ml-0 lg:ml-auto xl:ml-0' : ($isOfficial ? '' : 'md:ml-0') ?>">
+    <details class="user-menu relative ml-auto <?= $isOfficial ? '' : 'md:ml-0' ?>">
         <summary class="flex cursor-pointer list-none items-center gap-2 rounded-md px-1 py-1 md:border-l md:border-slate-200 md:pl-3">
             <span class="flex h-7 w-7 items-center justify-center rounded-full bg-blue-100 text-[11px] font-semibold text-blue-700"><?= e(initials($user['name'])) ?></span>
             <span class="hidden leading-tight sm:block">

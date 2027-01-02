@@ -9,6 +9,7 @@ use App\Controllers\Employees;
 use App\Controllers\Exams;
 use App\Controllers\Lead;
 use App\Controllers\Official;
+use App\Controllers\Reports;
 
 final class Kernel
 {
@@ -81,6 +82,9 @@ final class Kernel
         ['GET',  '/admin/personnel/{id}/report',        [Admin::class, 'report'],          'admin'],
         ['POST', '/admin/personnel/{id}/review',        [Admin::class, 'review'],          'admin'],
         ['POST', '/admin/personnel/{id}/reopen',        [Admin::class, 'reopen'],          'admin'],
+        ['GET',  '/admin/reports',                      [Reports::class, 'index'],         'admin'],
+        ['GET',  '/admin/reports/performance',          [Reports::class, 'performance'],   'admin'],
+        ['GET',  '/admin/reports/performance/export',   [Reports::class, 'performanceExport'], 'admin'],
         ['GET',  '/admin/settings',                     [Admin::class, 'settings'],        'admin'],
         ['POST', '/admin/settings',                     [Admin::class, 'saveSettings'],    'admin'],
         ['GET',  '/admin/export-all',                   [Admin::class, 'exportAll'],       'admin'],

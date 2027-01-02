@@ -367,6 +367,26 @@ $admin->post("/admin/employees/{$ids['001']}/delete");
 $admin->post("/admin/employees/{$ids['E4']}/delete");
 check('only an employee without scores can be removed', array_keys(Db::pairs('SELECT employee_code, id FROM employees ORDER BY id')) === ['001', 'E2', 'E3']);
 check('admin sees and exports the scores, official cannot export', $admin->get("/admin/exams/$xa")->has('S1: 8') && !$admin->has('name="marks[') && str_contains($admin->get("/admin/exams/$xa/export")->body, 'E2,"Binu K",binu@example.test,Empanelled,8,0,20,2,30,"Official One"') && $o->get("/admin/exams/$xa/export")->status === 404);
+echo "Performance report\n";
+$put = static function (int $lead, int $sub, string $name, string $code, string $category, ?float $score): void {
+    Db::run('INSERT INTO personnel (user_id, sub_module_id, role_id, name, category, staff_code) VALUES (?,?,1,?,?,?)', [$lead, $sub, $name, $category, $code]);
+    Db::run('INSERT INTO assessments (personnel_id, status, total) VALUES (?,?,?)', [Db::lastId(), $score === null ? 'ongoing' : 'submitted', $score]);
+};
+$put($aId, $sub, 'Binu K', ' e2', 'empanelled', 80.0);
+$put($bId, $sub, 'B. Kumar', 'E2', 'empanelled', 70.5);
+$put($aId, $sub, 'Binu K', 'E2', 'empanelled', null);
+$put($bId, $sub, 'CHANDRAN.', '', 'on_role', 66.0);
+$put($bId, $sub, 'Unknown Person', 'ZZ', 'on_role', 55.0);
+check('reports menu opens the report', $admin->get('/admin/reports')->has('Employees performance result') && $admin->get('/admin/reports/performance')->status === 200);
+$text = preg_replace('/\s+/', ' ', strip_tags($admin->body));
+check('several entries show the average and the count', str_contains($text, '75.3Average of 2 entries') && $admin->has('Lead Alpha') && $admin->has('(70.5)') && $admin->has('entered as B. Kumar'), $text);
+check('entry without ID is matched by name, unknown one is listed', $admin->has('Matched by name') && str_contains($text, 'not in this report: ') && $admin->has('Unknown Person'));
+check('employee without scores is still listed', $admin->has('Anu <b>') && !str_contains($admin->body, 'Anu <b>') && $admin->has('Not submitted'));
+$csv = $admin->get('/admin/reports/performance/export')->body;
+check('report export', str_contains($csv, '"Binu K",E2,Empanelled,75.3,2,"Lead Alpha (80.0); Lead Beta (70.5)",,30,') && str_contains($csv, 'Chandran,E3,"On-role (IKM Employees)",66.0,1,"Lead Beta (66.0)","Matched by name",,20.5'), $csv);
+check('report filter', $admin->get('/admin/reports/performance?q=E3')->has('Chandran') && !$admin->has('Binu K'));
+check('others cannot open reports', $o->get('/admin/reports/performance')->status === 404 && $a->get('/admin/reports')->status === 404);
+
 $admin->get("/admin/users/$oId/edit")->post("/admin/users/$oId", ['name' => 'Official One', 'email' => 'official@example.test']);
 check('deactivated official is signed out at once', str_ends_with($admin->location, '/admin/officials') && str_ends_with($o->get('/exams')->location, '/login'));
 check('admin account cannot be changed as a user', $admin->get('/admin/users/' . Db::value("SELECT id FROM users WHERE role = 'admin'") . '/edit')->status === 404);

@@ -98,6 +98,9 @@ final class Kernel
                 return;
             }
             Auth::start();
+            if (Auth::isAdmin()) {
+                Upgrade::run();
+            }
             self::dispatch();
         } catch (HttpError $x) {
             self::fail($x->status, $x->getMessage());

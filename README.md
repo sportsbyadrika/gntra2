@@ -58,7 +58,7 @@ Total = points ÷ (5 × questions scored, leaving out NA) × 100. Grades: A+ fro
 
 ## Update
 
-Update the files (*Git Version Control* > *Manage* > *Pull or Deploy*: first *Update from Remote*, then *Deploy HEAD Commit*). Deployment never touches `config/config.php`. If you upload a ZIP instead, do not replace that file. If the questions or the tables changed, import `database/install.sql` again in phpMyAdmin. It never changes staff data. **The version with officials and written exams needs this import once.**
+Update the files (*Git Version Control* > *Manage* > *Pull or Deploy*: first *Update from Remote*, then *Deploy HEAD Commit*). Deployment never touches `config/config.php`. If you upload a ZIP instead, do not replace that file. New tables are added by the site itself when an admin next opens a page; existing data is not touched. If the questions changed, import `database/install.sql` again in phpMyAdmin. It never changes staff data.
 
 If the repository is private, cPanel needs an SSH deploy key to pull from GitHub. Uploading the ZIP works without one.
 

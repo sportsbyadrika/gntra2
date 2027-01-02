@@ -12,7 +12,7 @@ final class Account
 {
     public static function home(): void
     {
-        redirect(!Auth::user() ? '/login' : (Auth::isAdmin() ? '/admin' : '/dashboard'));
+        redirect(Auth::homePath());
     }
 
     public static function loginForm(string $error = '', string $email = ''): void

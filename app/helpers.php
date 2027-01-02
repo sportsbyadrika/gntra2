@@ -118,6 +118,12 @@ function fmt_score(mixed $value): string
     return $value === null || $value === '' ? '' : number_format((float) $value, 1);
 }
 
+/** Exam marks without needless zeros: 10.00 is 10, 7.50 is 7.5. */
+function fmt_marks(mixed $value): string
+{
+    return $value === null || $value === '' ? '' : (string) round((float) $value, 2);
+}
+
 function audit(string $action, string $detail = '', ?int $userId = null): void
 {
     Db::run('INSERT INTO audit_logs (user_id, action, detail, ip) VALUES (?,?,?,?)', [
@@ -190,6 +196,8 @@ function icon(string $name, string $class = 'h-4 w-4'): string
         'down'     => '<path d="M6 9l6 6 6-6"/>',
         'left'     => '<path d="M15 6l-6 6 6 6"/>',
         'right'    => '<path d="M9 6l6 6-6 6"/>',
+        'id-card'  => '<rect x="3" y="5" width="18" height="14" rx="2"/><circle cx="8.500" cy="11" r="2"/><path d="M5.500 16c0-2 1.300-2.500 3-2.500s3 .5 3 2.500M14.500 10H18M14.500 14H18"/>',
+        'exam'     => '<path d="M9 4H6a1 1 0 0 0-1 1v15a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V5a1 1 0 0 0-1-1h-3M9 3h6v4H9zM8.500 14l2.500 2.500 4.500-4.500"/>',
         'plus'     => '<path d="M12 5v14M5 12h14"/>',
         'logout'   => '<path d="M10 4H5a1 1 0 0 0-1 1v14a1 1 0 0 0 1 1h5M16 8l4 4-4 4M20 12H9"/>',
     ];

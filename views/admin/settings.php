@@ -21,13 +21,13 @@
     <div class="space-y-5">
         <section class="card p-5">
             <h2 class="text-sm font-semibold">Download all data</h2>
-            <p class="mt-1 text-sm text-slate-600">One CSV file with every person, score, remark and review. Keep it in a safe place.</p>
+            <p class="mt-1 text-sm text-slate-600">One CSV file with every person, score, remark and review. Written exam scores are downloaded from each exam in <a class="underline" href="<?= e(url('/admin/exams')) ?>">Exams</a>. Keep the files in a safe place.</p>
             <a class="btn btn-light mt-3" href="<?= e(url('/admin/export-all')) ?>"><?= icon('download') ?>Download CSV</a>
         </section>
         <section class="card border-rose-200 p-5">
             <h2 class="text-sm font-semibold text-rose-700">Erase all data</h2>
-            <p class="mt-1 text-sm text-slate-600">Use this when the work is over. It permanently deletes all modules, personnel, assessments and reviews. Login accounts and the activity log stay. Download the data first.</p>
-            <form method="post" action="<?= e(url('/admin/erase')) ?>" class="mt-3 grid gap-3 sm:grid-cols-2" data-confirm="Erase everything?" data-confirm-text="All modules, personnel, assessments and reviews will be deleted. This cannot be undone.">
+            <p class="mt-1 text-sm text-slate-600">Use this when the work is over. It permanently deletes all modules, personnel, assessments, reviews, employees, exams and exam scores. Login accounts and the activity log stay. Download the data first.</p>
+            <form method="post" action="<?= e(url('/admin/erase')) ?>" class="mt-3 grid gap-3 sm:grid-cols-2" data-confirm="Erase everything?" data-confirm-text="All modules, personnel, assessments, reviews, employees, exams and exam scores will be deleted. This cannot be undone.">
                 <?= csrf_field() ?>
                 <div><label class="label" for="erase-password">Your password</label><input class="field" id="erase-password" name="password" type="password" autocomplete="current-password" required></div>
                 <div><label class="label" for="word">Type ERASE</label><input class="field" id="word" name="word" autocomplete="off" required></div>

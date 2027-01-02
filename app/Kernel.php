@@ -5,11 +5,14 @@ namespace App;
 
 use App\Controllers\Account;
 use App\Controllers\Admin;
+use App\Controllers\Employees;
+use App\Controllers\Exams;
 use App\Controllers\Lead;
+use App\Controllers\Official;
 
 final class Kernel
 {
-    /** access: guest (signed out), any (signed in), lead, admin, open (everyone) */
+    /** access: guest (signed out), any (signed in), lead, official, admin, open (everyone) */
     private const ROUTES = [
         ['GET',  '/',                                   [Account::class, 'home'],          'open'],
         ['GET',  '/login',                              [Account::class, 'loginForm'],     'guest'],
@@ -42,6 +45,10 @@ final class Kernel
         ['GET',  '/personnel/{id}/report',              [Lead::class, 'report'],           'lead'],
         ['POST', '/submit-completed',                   [Lead::class, 'submitCompleted'],  'lead'],
 
+        ['GET',  '/exams',                              [Official::class, 'exams'],        'official'],
+        ['GET',  '/exams/{id}',                         [Official::class, 'sheet'],        'official'],
+        ['POST', '/exams/{id}',                         [Official::class, 'save'],         'official'],
+
         ['GET',  '/admin',                              [Admin::class, 'dashboard'],       'admin'],
         ['GET',  '/admin/users',                        [Admin::class, 'users'],           'admin'],
         ['GET',  '/admin/users/new',                    [Admin::class, 'newUser'],         'admin'],
@@ -52,6 +59,22 @@ final class Kernel
         ['GET',  '/admin/users/{id}/edit',              [Admin::class, 'editUser'],        'admin'],
         ['POST', '/admin/users/{id}',                   [Admin::class, 'updateUser'],      'admin'],
         ['POST', '/admin/users/{id}/reset-password',    [Admin::class, 'resetPassword'],   'admin'],
+        ['GET',  '/admin/officials',                    [Admin::class, 'officials'],       'admin'],
+        ['GET',  '/admin/officials/new',                [Admin::class, 'newOfficial'],     'admin'],
+        ['POST', '/admin/officials',                    [Admin::class, 'addOfficial'],     'admin'],
+        ['GET',  '/admin/employees',                    [Employees::class, 'index'],       'admin'],
+        ['GET',  '/admin/employees/import',             [Employees::class, 'importForm'],  'admin'],
+        ['POST', '/admin/employees/import',             [Employees::class, 'import'],      'admin'],
+        ['GET',  '/admin/employees/import/sample',      [Employees::class, 'sample'],      'admin'],
+        ['POST', '/admin/employees/{id}/delete',        [Employees::class, 'delete'],      'admin'],
+        ['GET',  '/admin/exams',                        [Exams::class, 'index'],           'admin'],
+        ['GET',  '/admin/exams/new',                    [Exams::class, 'create'],          'admin'],
+        ['POST', '/admin/exams',                        [Exams::class, 'add'],             'admin'],
+        ['GET',  '/admin/exams/{id}',                   [Exams::class, 'results'],         'admin'],
+        ['GET',  '/admin/exams/{id}/export',            [Exams::class, 'export'],          'admin'],
+        ['GET',  '/admin/exams/{id}/edit',              [Exams::class, 'edit'],            'admin'],
+        ['POST', '/admin/exams/{id}',                   [Exams::class, 'update'],          'admin'],
+        ['POST', '/admin/exams/{id}/delete',            [Exams::class, 'delete'],          'admin'],
         ['GET',  '/admin/personnel',                    [Admin::class, 'personnel'],       'admin'],
         ['GET',  '/admin/personnel/export',             [Admin::class, 'exportList'],      'admin'],
         ['GET',  '/admin/personnel/{id}',               [Admin::class, 'assessment'],      'admin'],
@@ -171,7 +194,7 @@ final class Kernel
         if ($user['must_change_password'] && !in_array($path, ['/password', '/logout'], true)) {
             redirect('/password');
         }
-        if (($access === 'admin' && $user['role'] !== 'admin') || ($access === 'lead' && $user['role'] !== 'lead')) {
+        if ($access !== 'any' && $access !== $user['role']) {
             throw new HttpError(404);
         }
     }

@@ -5,6 +5,7 @@ namespace App\Controllers;
 
 use App\Assessments;
 use App\Auth;
+use App\Csv;
 use App\Db;
 use App\HttpError;
 use App\People;
@@ -43,31 +44,60 @@ final class Admin
         ]);
     }
 
-    // ---------------------------------------------------------------- team leads
+    // ---------------------------------------------------------------- team leads and officials
 
-    public static function users(): void
+    private const ROLE_LABELS = ['lead' => 'team lead', 'official' => 'official'];
+
+    private static function usersPath(string $role): string
+    {
+        return $role === 'official' ? '/admin/officials' : '/admin/users';
+    }
+
+    private static function usersPage(string $role): void
     {
         $issued = $_SESSION['issued'] ?? [];
         unset($_SESSION['issued']);
         View::show('admin/users', [
-            'title'  => 'Team leads',
-            'nav'    => 'users',
-            'users'  => Db::all("SELECT u.*, (SELECT COUNT(*) FROM personnel p WHERE p.user_id = u.id) AS people FROM users u WHERE u.role = 'lead' ORDER BY u.is_active DESC, u.name"),
+            'title'  => $role === 'official' ? 'Officials' : 'Team leads',
+            'nav'    => $role === 'official' ? 'officials' : 'users',
+            'role'   => $role,
+            'label'  => self::ROLE_LABELS[$role],
+            'path'   => self::usersPath($role),
+            'users'  => Db::all('SELECT u.*, (SELECT COUNT(*) FROM personnel p WHERE p.user_id = u.id) AS people FROM users u WHERE u.role = ? ORDER BY u.is_active DESC, u.name', [$role]),
             'issued' => $issued,
         ]);
     }
 
-    private static function lead(int $id): array
+    public static function users(): void
     {
-        return Db::row("SELECT * FROM users WHERE id = ? AND role = 'lead'", [$id]) ?? throw new HttpError(404);
+        self::usersPage('lead');
     }
 
-    private static function userForm(array $user, string $error = ''): void
+    public static function officials(): void
+    {
+        self::usersPage('official');
+    }
+
+    /** A team lead or an official. Admin accounts cannot be changed here. */
+    private static function account(int $id): array
+    {
+        return Db::row("SELECT * FROM users WHERE id = ? AND role IN ('lead','official')", [$id]) ?? throw new HttpError(404);
+    }
+
+    private static function userForm(array $user, string $role, string $error = ''): void
     {
         if ($error !== '') {
             http_response_code(422);
         }
-        View::show('admin/user', ['title' => empty($user['id']) ? 'Add team lead' : 'Edit team lead', 'nav' => 'users', 'user' => $user, 'error' => $error]);
+        $label = self::ROLE_LABELS[$role];
+        View::show('admin/user', [
+            'title' => (empty($user['id']) ? 'Add ' : 'Edit ') . $label,
+            'nav'   => $role === 'official' ? 'officials' : 'users',
+            'user'  => $user,
+            'label' => $label,
+            'path'  => self::usersPath($role),
+            'error' => $error,
+        ]);
     }
 
     private static function readUser(): array
@@ -90,7 +120,6 @@ final class Admin
     // ---------------------------------------------------------------- team leads from a CSV file
 
     private const IMPORT_ROWS = 200;
-    private const IMPORT_BYTES = 200 * 1024;
 
     /** @param string[] $errors */
     private static function importPage(array $errors = []): void
@@ -108,74 +137,18 @@ final class Admin
 
     public static function importSample(): void
     {
-        self::csv('team-leads-sample', ['Name', 'Email', 'Mobile'], [['Example Name One', 'lead.one@example.com', '9000000001'], ['Example Name Two', 'lead.two@example.com', '']]);
+        Csv::send('team-leads-sample', ['Name', 'Email', 'Mobile'], [['Example Name One', 'lead.one@example.com', '9000000001'], ['Example Name Two', 'lead.two@example.com', '']]);
     }
 
-    /**
-     * Reads the uploaded file.
-     * @return array{0: array<int, array>, 1: string[]} rows by line number, and problems
-     */
-    private static function readImport(): array
-    {
-        $file = $_FILES['file'] ?? null;
-        if (!is_array($file) || !is_string($file['tmp_name'] ?? null) || $file['error'] === UPLOAD_ERR_NO_FILE) {
-            return [[], ['Choose a CSV file.']];
-        }
-        if ($file['error'] !== UPLOAD_ERR_OK || !is_uploaded_file($file['tmp_name']) || $file['size'] > self::IMPORT_BYTES) {
-            return [[], ['The file could not be uploaded. It must be smaller than 200 KB.']];
-        }
-        $text = (string) file_get_contents($file['tmp_name']);
-        if (str_starts_with($text, "PK")) {
-            return [[], ['This is an Excel file. In Excel, choose Save As and select "CSV UTF-8 (Comma delimited)".']];
-        }
-        $text = preg_replace('/^\xEF\xBB\xBF/', '', $text);
-        if (!mb_check_encoding($text, 'UTF-8') || str_contains($text, "\0")) {
-            return [[], ['The file has characters that cannot be read. Save it as "CSV UTF-8 (Comma delimited)".']];
-        }
-
-        $text = str_replace(["\r\n", "\r"], "\n", $text);
-        $first = strtok($text, "\n") ?: '';
-        $separator = ',';
-        foreach ([';', "\t"] as $s) {
-            $separator = substr_count($first, $s) > substr_count($first, $separator) ? $s : $separator;
-        }
-        $handle = fopen('php://temp', 'r+');
-        fwrite($handle, $text);
-        rewind($handle);
-
-        $names = ['name' => 'name', 'team lead' => 'name', 'team lead name' => 'name', 'email' => 'email', 'email id' => 'email', 'e-mail' => 'email', 'mobile' => 'mobile', 'mobile number' => 'mobile', 'phone' => 'mobile'];
-        $columns = [];
-        foreach (fgetcsv($handle, null, $separator, '"', '') ?: [] as $i => $title) {
-            $key = $names[mb_strtolower(trim((string) $title))] ?? null;
-            if ($key !== null) {
-                $columns[$key] ??= $i;
-            }
-        }
-        if (!isset($columns['name'], $columns['email'])) {
-            return [[], ['The first row must have the column titles Name, Email and Mobile.']];
-        }
-
-        $rows = [];
-        for ($line = 2; ($cells = fgetcsv($handle, null, $separator, '"', '')) !== false; $line++) {
-            $cell = static fn (string $k) => trim((string) ($cells[$columns[$k] ?? -1] ?? ''));
-            $row = ['name' => $cell('name'), 'email' => mb_strtolower($cell('email')), 'mobile' => str_replace('-', ' ', $cell('mobile'))];
-            if (implode('', $row) !== '') {
-                $rows[$line] = $row;
-            }
-        }
-        return match (true) {
-            !$rows => [[], ['The file has no team leads below the column titles.']],
-            count($rows) > self::IMPORT_ROWS => [[], ['The file has more than ' . self::IMPORT_ROWS . ' team leads. Split it into smaller files.']],
-            default => [$rows, []],
-        };
-    }
+    private const IMPORT_TITLES = ['name' => 'name', 'team lead' => 'name', 'team lead name' => 'name', 'email' => 'email', 'email id' => 'email', 'e-mail' => 'email', 'mobile' => 'mobile', 'mobile number' => 'mobile', 'phone' => 'mobile'];
 
     /** Adds every new team lead, or none at all if any row has a mistake. */
     public static function importUsers(): void
     {
-        [$rows, $errors] = self::readImport();
+        [$rows, $errors] = Csv::read(self::IMPORT_TITLES, ['name', 'email'], 'Name, Email and Mobile', self::IMPORT_ROWS, 'team leads');
         $seen = [];
-        foreach ($rows as $line => $row) {
+        foreach ($rows as $line => &$row) {
+            $row = ['name' => $row['name'], 'email' => mb_strtolower($row['email']), 'mobile' => str_replace('-', ' ', $row['mobile'])];
             $problem = self::userProblem($row);
             if ($problem === '' && isset($seen[$row['email']])) {
                 $problem = "The email is the same as in row {$seen[$row['email']]}.";
@@ -185,6 +158,7 @@ final class Admin
                 $errors[] = "Row $line" . ($row['name'] !== '' ? " ({$row['name']})" : '') . ": $problem";
             }
         }
+        unset($row);
         if ($errors) {
             self::importPage($errors);
             return;
@@ -222,19 +196,34 @@ final class Admin
 
     public static function newUser(): void
     {
-        self::userForm([]);
+        self::userForm([], 'lead');
+    }
+
+    public static function newOfficial(): void
+    {
+        self::userForm([], 'official');
     }
 
     public static function addUser(): void
+    {
+        self::createUser('lead');
+    }
+
+    public static function addOfficial(): void
+    {
+        self::createUser('official');
+    }
+
+    private static function createUser(string $role): void
     {
         [$v, $error] = self::readUser();
         if ($error === '') {
             $password = Auth::temporaryPassword();
             try {
-                Db::run("INSERT INTO users (role, name, email, mobile, password_hash) VALUES ('lead',?,?,?,?)", [...array_values($v), password_hash($password, PASSWORD_DEFAULT)]);
-                audit('user_created', 'User ID ' . Db::lastId());
+                Db::run('INSERT INTO users (role, name, email, mobile, password_hash) VALUES (?,?,?,?,?)', [$role, ...array_values($v), password_hash($password, PASSWORD_DEFAULT)]);
+                audit('user_created', 'User ID ' . Db::lastId() . ', ' . self::ROLE_LABELS[$role]);
                 $_SESSION['issued'] = [['name' => $v['name'], 'email' => $v['email'], 'password' => $password]];
-                redirect('/admin/users');
+                redirect(self::usersPath($role));
             } catch (\PDOException $x) {
                 if (!Db::isDuplicate($x)) {
                     throw $x;
@@ -242,17 +231,18 @@ final class Admin
                 $error = 'This email is already used by another account.';
             }
         }
-        self::userForm($v, $error);
+        self::userForm($v, $role, $error);
     }
 
     public static function editUser(int $id): void
     {
-        self::userForm(self::lead($id));
+        $user = self::account($id);
+        self::userForm($user, $user['role']);
     }
 
     public static function updateUser(int $id): void
     {
-        $user = self::lead($id);
+        $user = self::account($id);
         [$v, $error] = self::readUser();
         $active = input('is_active', 1) === '1' ? 1 : 0;
         if ($error === '') {
@@ -264,7 +254,7 @@ final class Admin
                 );
                 audit('user_updated', "User ID $id" . ($active !== (int) $user['is_active'] ? ($active ? ', activated' : ', deactivated') : ''));
                 flash('success', 'The details have been saved.');
-                redirect('/admin/users');
+                redirect(self::usersPath($user['role']));
             } catch (\PDOException $x) {
                 if (!Db::isDuplicate($x)) {
                     throw $x;
@@ -272,18 +262,18 @@ final class Admin
                 $error = 'This email is already used by another account.';
             }
         }
-        self::userForm($v + ['is_active' => $active] + $user, $error);
+        self::userForm($v + ['is_active' => $active] + $user, $user['role'], $error);
     }
 
     public static function resetPassword(int $id): void
     {
-        $user = self::lead($id);
+        $user = self::account($id);
         $password = Auth::temporaryPassword();
         Auth::setPassword($id, $password, true);
         Db::run('DELETE FROM login_attempts WHERE email = ?', [$user['email']]);
         audit('password_reset', "User ID $id");
         $_SESSION['issued'] = [['name' => $user['name'], 'email' => $user['email'], 'password' => $password]];
-        redirect('/admin/users');
+        redirect(self::usersPath($user['role']));
     }
 
     // ---------------------------------------------------------------- personnel and assessments
@@ -395,21 +385,6 @@ final class Admin
 
     // ---------------------------------------------------------------- export
 
-    /** @param iterable<array> $rows */
-    private static function csv(string $filename, array $header, iterable $rows): never
-    {
-        header('Content-Type: text/csv; charset=utf-8');
-        header('Content-Disposition: attachment; filename="' . $filename . '-' . date('Y-m-d') . '.csv"');
-        $out = fopen('php://output', 'w');
-        fwrite($out, "\xEF\xBB\xBF"); // lets Excel read Malayalam correctly
-        fputcsv($out, $header, ',', '"', '');
-        foreach ($rows as $row) {
-            // A leading = + - @ would run as a formula in Excel.
-            fputcsv($out, array_map(static fn ($v) => is_string($v) && preg_match('/^[=+\-@\t\r]/', $v) ? "'" . $v : $v, $row), ',', '"', '');
-        }
-        exit;
-    }
-
     private const LIST_HEADER = ['Name', 'ID', 'Category', 'Role', 'Designation', 'Module', 'Sub-Module', 'Sub-Module Lead', 'Team lead', 'Agency', 'Status', 'Questions answered', 'Total', 'Grade', 'Recommendation', 'Submitted on', 'Final score', 'Final grade'];
 
     private static function listRow(array $p): array
@@ -425,7 +400,7 @@ final class Admin
     public static function exportList(): void
     {
         audit('exported', 'Personnel list');
-        self::csv('personnel-status', self::LIST_HEADER, array_map(self::listRow(...), People::find(self::filters())));
+        Csv::send('personnel-status', self::LIST_HEADER, array_map(self::listRow(...), People::find(self::filters())));
     }
 
     public static function exportAll(): void
@@ -452,7 +427,7 @@ final class Admin
             array_push($row, (string) $p['review_reason'], fmt_date($p['discussed_on']), (string) $p['employee_comments']);
             $rows[] = $row;
         }
-        self::csv('evaluation-all-data', $header, $rows);
+        Csv::send('evaluation-all-data', $header, $rows);
     }
 
     // ---------------------------------------------------------------- settings
@@ -516,9 +491,12 @@ final class Admin
             Db::run('DELETE FROM personnel');
             Db::run('DELETE FROM sub_modules');
             Db::run('DELETE FROM modules');
+            Db::run('DELETE FROM exam_scores');
+            Db::run('DELETE FROM exams');
+            Db::run('DELETE FROM employees');
             audit('all_data_erased');
         });
-        flash('success', 'All modules, personnel and assessments have been erased. Remember to delete any database backups in cPanel as well.');
+        flash('success', 'All modules, personnel, assessments, exams, scores and employees have been erased. Remember to delete any database backups in cPanel as well.');
         redirect('/admin/settings');
     }
 

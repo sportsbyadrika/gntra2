@@ -114,7 +114,7 @@ check('evidence needed for 1, 2, 5 only', Scoring::missing(array_fill(1, 20, 3),
 check('all NA cannot be submitted', Scoring::missing(array_fill(1, 20, 'NA'), '', 'Continue the engagement', 'empanelled') !== []);
 check('recommendation must fit the category', Scoring::missing(array_fill(1, 20, 3), '', 'Continue the engagement', 'on_role') === ['recommendation']);
 
-foreach (['personnel', 'sub_modules', 'modules', 'audit_logs', 'login_attempts', 'users'] as $t) {
+foreach (['exam_scores', 'exams', 'employees', 'personnel', 'sub_modules', 'modules', 'audit_logs', 'login_attempts', 'users'] as $t) {
     Db::run("DELETE FROM $t");
 }
 Db::run("UPDATE settings SET value = '' WHERE name <> 'project_name'");
@@ -318,6 +318,59 @@ check('team lead cannot upload', $a->get('/admin/users/import')->status === 404)
 Db::run("DELETE l FROM audit_logs l JOIN users u ON u.id = l.user_id WHERE u.email LIKE 'csv%'");
 Db::run("DELETE FROM users WHERE email LIKE 'csv%'");
 
+echo "Officials, employees and exams\n";
+$count = static fn (string $t) => (int) Db::value("SELECT COUNT(*) FROM $t");
+$admin->get('/admin/officials/new')->post('/admin/officials', ['name' => 'Official One', 'email' => 'official@example.test', 'mobile' => ''])->follow();
+preg_match('/<code[^>]*>([^<]+)<\/code>/', $admin->body, $mm);
+$oId = (int) Db::value("SELECT id FROM users WHERE email = 'official@example.test' AND role = 'official'");
+check('admin adds an official, listed apart from team leads', $oId > 0 && $admin->has('Official One') && !$admin->get('/admin/users')->has('Official One'));
+$o = new Browser($base);
+$o->get('/login')->post('/login', ['email' => 'official@example.test', 'password' => $mm[1]])->follow();
+check('official must change the password first', str_ends_with($o->get('/exams')->location, '/password'));
+$o->get('/password')->post('/password', ['current' => $mm[1], 'new' => 'OfficialPass123', 'confirm' => 'OfficialPass123'])->follow();
+check('official lands on the exams page', str_ends_with($o->location, '/exams') && $o->follow()->has('No exam has been added yet'), $o->location);
+check('official cannot open admin or team lead pages', !array_filter(['/admin', '/admin/exams', '/admin/employees', '/admin/officials', '/dashboard', '/modules'], static fn ($p) => $o->get($p)->status !== 404));
+check('team lead cannot open exam pages', $a->get('/exams')->status === 404 && $a->get('/admin/exams')->status === 404 && $a->get('/admin/employees/import')->status === 404);
+
+$emp = static fn (string $csv) => $admin->get('/admin/employees/import')->upload('/admin/employees/import', $csv);
+check('employee sample downloads', str_contains($admin->get('/admin/employees/import/sample')->body, '"Employee ID",Name,Email,Category'));
+check('a mistake in one row adds no employee', $emp("Employee ID,Name,Email,Category\nE1,A,a@example.test,Empanelled\nE2,B,b@example.test,Other\n")->status === 422 && $admin->has('Row 3 (B): The category must be') && $count('employees') === 0);
+check('repeated ID, bad email and missing title are explained', $emp("Employee ID,Name,Email,Category\nE1,A,a@example.test,On-role\ne1,B,bad,On-role\n")->has('same as in row 2') && $emp("Employee ID,Name,Email,Category\nE1,A,bad,On-role\n")->has('valid email') && $emp("Name,Email\nA,a@example.test\n")->has('column titles') && $count('employees') === 0);
+$emp("Employee ID,Name,Email,Category\n001,Anu <b>,ANU@example.test,Empanelled\nE2,Binu,binu@example.test,On-role\nE3,Chandran,c@example.test,on role\n");
+check('employees added, zeros in the ID kept', $admin->status === 303 && Db::pairs('SELECT employee_code, category FROM employees ORDER BY id') === ['001' => 'empanelled', 'E2' => 'on_role', 'E3' => 'on_role'], $admin->status);
+$emp("Employee ID,Name,Email,Category\nE2,Binu K,binu@example.test,Empanelled\nE4,Devi,d@example.test,Empanelled\n");
+check('uploading again updates by employee ID', $count('employees') === 4 && Db::row("SELECT name, category FROM employees WHERE employee_code = 'E2'") === ['name' => 'Binu K', 'category' => 'empanelled'] && $admin->get('/admin/employees')->has('Employees added: 1. Already present and updated: 1.'));
+check('employee list filters and escapes', !str_contains($admin->body, 'Anu <b>') && $admin->get('/admin/employees?q=E3')->has('Chandran') && !$admin->has('Binu K') && !$admin->get('/admin/employees?category=on_role')->has('Devi'));
+
+$exam = static fn (array $v, string $path = '/admin/exams') => $admin->get('/admin/exams/new')->post($path, $v + ['name' => 'Exam A', 'series_count' => '4', 'total_marks' => '50', 'series_marks' => ''])->status;
+check('exam details are checked', $exam(['name' => '']) === 422 && $exam(['series_count' => '0']) === 422 && $exam(['series_count' => '21']) === 422 && $exam(['total_marks' => '0']) === 422 && $exam(['series_marks' => '10,15,22']) === 422 && $exam(['series_marks' => '10,15,22,4']) === 422 && $exam(['series_marks' => '10,x,22,3']) === 422 && $count('exams') === 0);
+check('exam with 10,15,22,3 = 50 is saved', $exam(['series_marks' => '10, 15, 22, 3']) === 303 && $exam([]) === 422 && $admin->has('already an exam with this name'));
+$exam(['name' => 'Exam B', 'series_count' => '2', 'total_marks' => '20.5']);
+[$xa, $xb] = array_map('intval', array_column(Db::all('SELECT id FROM exams ORDER BY id'), 'id'));
+$ids = Db::pairs('SELECT employee_code, id FROM employees');
+$enter = static fn (int $x, array $marks, array $before = []) => $o->post("/exams/$x", ['marks' => array_map(static fn ($m) => array_combine(range(1, count($m)), $m), $marks), 'before' => $before]);
+$sum = static fn (int $x, int $e) => Db::value('SELECT SUM(marks) FROM exam_scores WHERE exam_id = ? AND employee_id = ?', [$x, $e]);
+check('official sees a box for every series', substr_count($o->get("/exams/$xa")->body, 'name="marks[') === 16 && $o->has('S3 / 22'));
+$enter($xa, [$ids['001'] => ['10', '15', '22', '3'], $ids['E2'] => ['7.5', '0', '20', '2'], $ids['E3'] => ['', '', '', '']]);
+check('scores saved with the total, empty row left alone', $o->status === 303 && $sum($xa, $ids['001']) === '50.00' && $sum($xa, $ids['E2']) === '29.50' && $sum($xa, $ids['E3']) === null, $o->status);
+check('total and counts are shown', $o->follow()->has('>29.5<') && $o->get('/exams')->has('2 of 4'));
+$rows = $count('exam_scores');
+check('above the series marks, half filled, text and negative are refused', $enter($xa, [$ids['E3'] => ['11', '1', '1', '1']])->status === 422 && $o->has('Series 1 cannot be more than 10') && $enter($xa, [$ids['E3'] => ['1', '', '1', '1']])->has('all 4 series') && $enter($xa, [$ids['E3'] => ['abc', '1', '1', '1']])->has('must be a number') && $enter($xa, [$ids['E3'] => ['-1', '1', '1', '1']])->status === 422 && $count('exam_scores') === $rows);
+check('a mistake in one row saves none, and keeps what was typed', $enter($xa, [$ids['E3'] => ['9', '8', '7', '1'], $ids['E4'] => ['99', '1', '1', '1']])->status === 422 && $count('exam_scores') === $rows && $o->has('value="99"') && $o->has('value="8"'));
+check('total above the exam is refused when only the total is set', $enter($xb, [$ids['E3'] => ['10', '10.51']])->has('more than the 20.5 marks') && $enter($xb, [$ids['E3'] => ['10', '10.5']])->status === 303);
+check('marks changed by someone else are not overwritten', $enter($xa, [$ids['E2'] => ['1', '1', '1', '1']], [$ids['E2'] => '5,5,5,1'])->has('Someone else has changed') && $sum($xa, $ids['E2']) === '29.50');
+$enter($xa, [$ids['E2'] => ['8', '0', '20', '2']], [$ids['E2'] => '7.5,0,20,2']);
+check('correction is saved and logged', $sum($xa, $ids['E2']) === '30.00' && Db::value("SELECT detail FROM audit_logs WHERE action = 'exam_score_changed'") === 'Exam A, E2: 7.5,0,20,2 to 8,0,20,2');
+check('not entered filter', $o->get("/exams/$xa?state=pending")->has('Devi') && !$o->has('Binu K'));
+check('exam with scores: series fixed, total cannot go below a score, cannot be removed', $exam(['series_count' => '3'], "/admin/exams/$xa") === 422 && $exam(['total_marks' => '49'], "/admin/exams/$xa") === 422 && $exam(['series_marks' => '9,16,22,3'], "/admin/exams/$xa") === 422 && $exam(['name' => 'Exam A1', 'total_marks' => '60'], "/admin/exams/$xa") === 303 && $admin->post("/admin/exams/$xa/delete")->status === 303 && $count('exams') === 2);
+$admin->post("/admin/employees/{$ids['001']}/delete");
+$admin->post("/admin/employees/{$ids['E4']}/delete");
+check('only an employee without scores can be removed', array_keys(Db::pairs('SELECT employee_code, id FROM employees ORDER BY id')) === ['001', 'E2', 'E3']);
+check('admin sees and exports the scores, official cannot export', $admin->get("/admin/exams/$xa")->has('S1: 8') && !$admin->has('name="marks[') && str_contains($admin->get("/admin/exams/$xa/export")->body, 'E2,"Binu K",binu@example.test,Empanelled,8,0,20,2,30,"Official One"') && $o->get("/admin/exams/$xa/export")->status === 404);
+$admin->get("/admin/users/$oId/edit")->post("/admin/users/$oId", ['name' => 'Official One', 'email' => 'official@example.test']);
+check('deactivated official is signed out at once', str_ends_with($admin->location, '/admin/officials') && str_ends_with($o->get('/exams')->location, '/login'));
+check('admin account cannot be changed as a user', $admin->get('/admin/users/' . Db::value("SELECT id FROM users WHERE role = 'admin'") . '/edit')->status === 404);
+
 $admin->get("/admin/users/$bId/edit")->post("/admin/users/$bId", ['name' => 'Lead Beta', 'email' => 'beta@example.test']);
 check('deactivated lead is signed out at once', str_ends_with($b->get('/modules')->location, '/login'));
 $admin->get('/admin/users')->post("/admin/users/$aId/reset-password");
@@ -332,8 +385,8 @@ check('repeated wrong passwords are blocked', $x->post('/login', ['email' => 'al
 $admin->get('/admin/settings')->post('/admin/erase', ['password' => 'AdminPass123', 'word' => 'erase']);
 check('erase needs the exact word', Db::value('SELECT COUNT(*) FROM personnel') > 0);
 $admin->post('/admin/erase', ['password' => 'AdminPass123', 'word' => 'ERASE']);
-check('erase removes all evaluation data and keeps accounts', array_sum(array_map(static fn ($t) => (int) Db::value("SELECT COUNT(*) FROM $t"), ['personnel', 'assessments', 'assessment_answers', 'assessment_reviews', 'modules', 'sub_modules'])) === 0 && Db::value('SELECT COUNT(*) FROM users') == 3);
-check('logs hold no passwords', !Db::value("SELECT COUNT(*) FROM audit_logs WHERE detail LIKE '%Pass123%' OR detail LIKE '%LeadPass%'"));
+check('erase removes all evaluation data and keeps accounts', array_sum(array_map(static fn ($t) => (int) Db::value("SELECT COUNT(*) FROM $t"), ['personnel', 'assessments', 'assessment_answers', 'assessment_reviews', 'modules', 'sub_modules', 'employees', 'exams', 'exam_scores'])) === 0 && Db::value('SELECT COUNT(*) FROM users') == 4);
+check('logs hold no passwords', !Db::value("SELECT COUNT(*) FROM audit_logs WHERE detail LIKE '%Pass123%' OR detail LIKE '%LeadPass%' OR detail LIKE '%OfficialPass%'"));
 
 echo "\n$passed passed, $failed failed\n";
 exit($failed ? 1 : 0);

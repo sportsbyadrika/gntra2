@@ -126,7 +126,8 @@ final class Kernel
             $code === 1044 => 'Database problem (1044): the user has not been given access to the database, or the database name is not correct.',
             $code === 1049 => 'Database problem (1049): the database name in config/config.php is not correct.',
             in_array($code, [2002, 2005], true) => 'Database problem (2002): the database server cannot be reached. The host in config/config.php is normally localhost.',
-            in_array($code, [1146, 1054], true) => 'Database problem (1146): the tables are missing. Import database/install.sql in phpMyAdmin.',
+            $code === 1265 && str_contains($x->getMessage(), "'role'") => 'Database problem (1265): the database is from an earlier version. Import database/install.sql in phpMyAdmin. Existing data is kept.',
+            in_array($code, [1146, 1054], true) => 'Database problem (1146): some tables are missing. Import database/install.sql in phpMyAdmin. Existing data is kept.',
             default => null,
         };
     }

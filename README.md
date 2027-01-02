@@ -1,9 +1,10 @@
 # Confidential Performance Evaluation
 
-A web application for team leads to record confidential performance assessments, and for an admin to follow the progress. Plain PHP and MySQL, made for cPanel hosting. No `.php` appears in any address.
+A web application for team leads to record confidential performance assessments, for officials to enter written exam scores, and for an admin to follow the progress. Plain PHP and MySQL, made for cPanel hosting. No `.php` appears in any address.
 
-- **Admin:** creates team leads, sees the status of every entry, reviews scores, reopens an assessment, exports and erases the data.
+- **Admin:** creates team leads and officials, uploads the employee list, sets up the written exams, sees the status of every entry, reviews scores, reopens an assessment, exports and erases the data.
 - **Team lead:** adds modules, sub-modules with their leads, and personnel, then assesses each person with 20 questions in English and Malayalam. A submitted assessment is locked.
+- **Official:** enters the scores of the written exams, and sees nothing else.
 
 ## Requirements
 
@@ -38,6 +39,16 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 4. After submission, *Report* opens a printable page of that person in a new tab, with all scores, remarks and the submission time. Use Print, then *Save as PDF*, to keep a copy. The admin's report also includes the Deputy Director review.
 5. If a mistake is found after submission, the admin can reopen that assessment and must give a reason.
 
+### Written exams
+
+1. Admin uploads the employees: *Employees* > *Upload CSV*, with the columns Employee ID, Name, Email, Category (Empanelled or On-role). Uploading an employee ID again updates that employee.
+2. Admin adds the exam: *Exams* > *Add exam*, with its name, number of series (up to 20) and total marks. The highest marks of each series, for example `10,15,22,3` for a total of 50, are optional.
+3. Admin adds the official: *Officials* > *Add official*, and sends the temporary password privately.
+4. The official opens the exam, types the marks of each series and presses *Save scores*. The total is calculated. Officials can correct saved marks, and every correction is kept in *Activity*.
+5. Admin sees and exports the scores from *Exams* > *View scores*.
+
+The employee list is separate from the personnel added by team leads.
+
 | Category | Roles allowed |
 | --- | --- |
 | Empanelled | Software, Mobile, Data, UI-UX, Help Desk |
@@ -47,14 +58,14 @@ Total = points ÷ (5 × questions scored, leaving out NA) × 100. Grades: A+ fro
 
 ## Update
 
-Update the files (*Git Version Control* > *Manage* > *Pull or Deploy*: first *Update from Remote*, then *Deploy HEAD Commit*). Deployment never touches `config/config.php`. If you upload a ZIP instead, do not replace that file. If the questions changed, import `database/install.sql` again. It never changes staff data.
+Update the files (*Git Version Control* > *Manage* > *Pull or Deploy*: first *Update from Remote*, then *Deploy HEAD Commit*). Deployment never touches `config/config.php`. If you upload a ZIP instead, do not replace that file. If the questions or the tables changed, import `database/install.sql` again in phpMyAdmin. It never changes staff data. **The version with officials and written exams needs this import once.**
 
 If the repository is private, cPanel needs an SSH deploy key to pull from GitHub. Uploading the ZIP works without one.
 
 ## Backup and end of use
 
 - **Backup:** export the database from phpMyAdmin, protect the file with a password (for example an encrypted 7-Zip archive), and keep it off the server. Never put it in this repository.
-- **When the work is over:** *Settings* > *Download all data*, then *Erase all data*. Also delete old database backups in cPanel, then remove the subdomain and the database.
+- **When the work is over:** *Settings* > *Download all data* and export the scores of each exam, then *Erase all data*. Also delete old database backups in cPanel, then remove the subdomain and the database.
 
 ## Development
 

@@ -76,4 +76,10 @@ final class Db
     {
         return ($x->errorInfo[1] ?? 0) === 1062;
     }
+
+    /** The row is used by another table. */
+    public static function isInUse(\PDOException $x): bool
+    {
+        return ($x->errorInfo[1] ?? 0) === 1451;
+    }
 }

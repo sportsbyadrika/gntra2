@@ -61,6 +61,17 @@ final class Auth
         return (self::$user['role'] ?? '') === 'admin';
     }
 
+    /** The first page after signing in. */
+    public static function homePath(): string
+    {
+        return match (self::$user['role'] ?? '') {
+            'admin'    => '/admin',
+            'official' => '/exams',
+            'lead'     => '/dashboard',
+            default    => '/login',
+        };
+    }
+
     public static function csrf(): string
     {
         return $_SESSION['csrf'] ??= bin2hex(random_bytes(32));

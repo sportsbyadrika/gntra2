@@ -80,6 +80,34 @@
     });
   }
 
+  // ---------- exam scores: row totals, and a warning before unsaved marks are lost
+  const marks = $('[data-marks]');
+  if (marks) {
+    const fields = $$('[name^="marks["]', marks);
+    const first = fields.map((i) => i.defaultValue).join();
+    const rejected = Boolean($('tr.bg-rose-50', marks));
+    let unsaved = rejected;
+    const total = (row) => {
+      const values = $$('[name^="marks["]', row).map((i) => i.value.trim()).filter(Boolean);
+      const sum = values.reduce((a, v) => a + Number(v), 0);
+      $('[data-row-total]', row).textContent = !values.length ? '' : Number.isNaN(sum) ? '?' : String(Math.round(sum * 100) / 100);
+    };
+    $$('tbody tr', marks).forEach(total);
+    marks.addEventListener('input', (e) => {
+      total(e.target.closest('tr'));
+      unsaved = rejected || fields.map((i) => i.value).join() !== first;
+    });
+    // Enter goes to the next box, so that a half-typed page is not saved by mistake.
+    marks.addEventListener('keydown', (e) => {
+      const at = fields.indexOf(e.target);
+      if (e.key !== 'Enter' || at < 0) return;
+      e.preventDefault();
+      (fields[at + 1] || $('button', marks)).focus();
+    });
+    marks.addEventListener('submit', () => { unsaved = false; });
+    window.addEventListener('beforeunload', (e) => { if (unsaved) e.preventDefault(); });
+  }
+
   // ---------- personnel form
   const person = $('[data-person-form]');
   if (person) {

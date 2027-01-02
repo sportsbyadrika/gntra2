@@ -34,8 +34,8 @@ $onRole = $person['category'] === 'on_role';
     </section>
 
     <?php if ($submitted): ?>
-        <div class="mb-4 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><?= icon('lock', 'mt-0.5 h-4 w-4') ?>Submitted on <?= fmt_time($person['submitted_at']) ?>. This assessment can no longer be edited<?= $admin ? ' by the team lead' : '' ?>.</div>
-        <p class="mb-4"><a class="btn btn-primary" href="<?= e(url(($admin ? '/admin' : '') . "/personnel/{$person['id']}/report")) ?>" target="_blank" rel="noopener"><?= icon('print') ?>Printable report<span class="sr-only"> (opens in a new tab)</span></a></p>
+        <div class="mb-4 flex items-start gap-2 rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800"><?= icon('lock', 'mt-0.5 h-4 w-4') ?>Submitted on <?= fmt_time($person['submitted_at']) ?>. This assessment can no longer be edited<?= $admin ? ' by the team lead' : '' ?>.<?php if ($corrected = App\Assessments::correctedAt($person)): ?> Corrected by the administrator on <?= fmt_time($corrected) ?>.<?php endif ?></div>
+        <div class="mb-4 flex flex-wrap gap-2"><a class="btn btn-primary" href="<?= e(url(($admin ? '/admin' : '') . "/personnel/{$person['id']}/report")) ?>" target="_blank" rel="noopener"><?= icon('print') ?>Printable report<span class="sr-only"> (opens in a new tab)</span></a><?php if ($admin): ?><a class="btn btn-light" href="<?= e(url("/admin/personnel/{$person['id']}/edit")) ?>"><?= icon('edit') ?>Edit entry</a><?php endif ?></div>
     <?php elseif (!$editable): ?>
         <div class="notice-info mb-4">The team lead has not submitted this assessment yet. The scores below may still change.</div>
     <?php endif ?>
@@ -100,6 +100,14 @@ $onRole = $person['category'] === 'on_role';
     </section>
 
     <?php if ($admin && $submitted): ?><?= App\View::part('admin/review', ['person' => $person, 'error' => $error, 'old' => $old]) ?><?php endif ?>
+
+    <?php if ($admin): ?>
+        <section class="card mb-4 p-4">
+            <h2 class="text-sm font-semibold text-slate-700">Delete this entry</h2>
+            <p class="mb-3 mt-1 text-sm text-slate-600">Use this for a wrong or repeated entry. It cannot be undone.</p>
+            <?= App\View::part('admin/delete-entry', ['id' => $person['id'], 'who' => $person['name'], 'lead' => $person['user_name'], 'from' => 'list', 'small' => '']) ?>
+        </section>
+    <?php endif ?>
 
     <?php if (!$admin): ?>
         <nav class="mb-4 flex justify-between gap-2 text-sm" aria-label="Other people">

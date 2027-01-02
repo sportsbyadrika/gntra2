@@ -7,7 +7,7 @@ use App\ExamSheet;
 use App\HttpError;
 use App\View;
 
-/** Officials enter the scores of the written exams. */
+/** Officials enter the scores of the written exams. The admin uses the same page to correct them. */
 final class Official
 {
     public static function exams(): void
@@ -19,21 +19,36 @@ final class Official
      * @param array<int, string>   $errors
      * @param array<int, string[]> $sent
      */
-    private static function page(int $id, array $errors = [], array $sent = []): void
+    private static function page(int $id, string $path, string $back, array $errors = [], array $sent = []): void
     {
         $data = ExamSheet::view($id);
         if ($errors) {
             http_response_code(422);
         }
-        View::show('exam-sheet', ['title' => $data['exam']['name'], 'nav' => 'exams', 'editable' => true, 'path' => "/exams/$id", 'errors' => $errors, 'sent' => $sent] + $data);
+        View::show('exam-sheet', ['title' => $data['exam']['name'], 'nav' => 'exams', 'editable' => true, 'path' => $path, 'back' => $back, 'errors' => $errors, 'sent' => $sent] + $data);
     }
 
     public static function sheet(int $id): void
     {
-        self::page($id);
+        self::page($id, "/exams/$id", '/exams');
     }
 
     public static function save(int $id): void
+    {
+        self::saveSheet($id, "/exams/$id", '/exams');
+    }
+
+    public static function adminSheet(int $id): void
+    {
+        self::page($id, "/admin/exams/$id/scores", "/admin/exams/$id");
+    }
+
+    public static function adminSave(int $id): void
+    {
+        self::saveSheet($id, "/admin/exams/$id/scores", "/admin/exams/$id");
+    }
+
+    private static function saveSheet(int $id, string $path, string $back): void
     {
         $exam = ExamSheet::exam($id);
         $marks = is_array($_POST['marks'] ?? null) ? $_POST['marks'] : [];
@@ -56,10 +71,10 @@ final class Official
         }
         [$saved, $errors] = ExamSheet::save($id, $sent, array_filter($before, is_string(...)));
         if ($errors) {
-            self::page($id, $errors, $sent);
+            self::page($id, $path, $back, $errors, $sent);
             return;
         }
         flash($saved ? 'success' : 'info', $saved ? "Scores saved for $saved " . ($saved === 1 ? 'employee.' : 'employees.') : 'There was nothing new to save.');
-        redirect("/exams/$id", ExamSheet::filters() + ['page' => query('page')]);
+        redirect($path, ExamSheet::filters() + ['page' => query('page')]);
     }
 }

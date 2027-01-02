@@ -25,7 +25,7 @@
                 <td data-label="Name"><span class="font-semibold"><?= e($x['name']) ?></span></td>
                 <td data-label="Email" class="break-all"><?= e($x['email']) ?></td>
                 <td data-label="Category"><span class="chip"><?= e(category_label($x['category'])) ?></span></td>
-                <td data-label="Actions"><div class="flex lg:justify-end"><?php if ($x['exams']): ?><span class="text-xs text-slate-500">Has exam scores</span><?php else: ?><form method="post" action="<?= e(url("/admin/employees/{$x['id']}/delete")) ?>" data-confirm="Remove <?= e($x['name']) ?>?"><?= csrf_field() ?><button class="icon-btn" title="Remove" aria-label="Remove <?= e($x['name']) ?>"><?= icon('trash') ?></button></form><?php endif ?></div></td>
+                <td data-label="Actions"><div class="flex items-center gap-1 lg:justify-end"><a class="icon-btn" title="Edit" aria-label="Edit <?= e($x['name']) ?>" href="<?= e(url("/admin/employees/{$x['id']}/edit")) ?>"><?= icon('edit') ?></a><?php if ($x['exams']): ?><span class="text-xs text-slate-500">Has exam scores</span><?php else: ?><form method="post" action="<?= e(url("/admin/employees/{$x['id']}/delete")) ?>" data-confirm="Remove <?= e($x['name']) ?>?"><?= csrf_field() ?><button class="icon-btn" title="Remove" aria-label="Remove <?= e($x['name']) ?>"><?= icon('trash') ?></button></form><?php endif ?></div></td>
             </tr>
         <?php endforeach ?>
         </tbody>

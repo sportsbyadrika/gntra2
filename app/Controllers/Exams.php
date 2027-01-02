@@ -156,7 +156,7 @@ final class Exams
     public static function results(int $id): void
     {
         $data = ExamSheet::view($id);
-        View::show('exam-sheet', ['title' => $data['exam']['name'], 'nav' => 'exams', 'editable' => false, 'path' => "/admin/exams/$id", 'errors' => [], 'sent' => []] + $data);
+        View::show('exam-sheet', ['title' => $data['exam']['name'], 'nav' => 'exams', 'editable' => false, 'path' => "/admin/exams/$id", 'back' => '/admin/exams', 'errors' => [], 'sent' => []] + $data);
     }
 
     public static function export(int $id): void

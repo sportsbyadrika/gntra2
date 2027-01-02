@@ -370,6 +370,71 @@ final class Admin
         redirect("/admin/personnel/$id");
     }
 
+    private static function entryForm(array $person, array $v, string $error = ''): void
+    {
+        if ($error !== '') {
+            http_response_code(422);
+        }
+        View::show('admin/entry', ['title' => 'Edit entry', 'nav' => 'personnel', 'person' => $person, 'questions' => People::questions($person), 'v' => $v, 'error' => $error]);
+    }
+
+    private static function submittedEntry(int $id): array
+    {
+        $person = People::get($id, null);
+        if ($person['status'] !== 'submitted') {
+            throw new HttpError(422, 'Only a submitted assessment can be edited here. The team leader can still edit this one.');
+        }
+        return $person;
+    }
+
+    public static function editEntry(int $id): void
+    {
+        $person = self::submittedEntry($id);
+        self::entryForm($person, ['answers' => People::answers([$person['assessment_id']])[$person['assessment_id']], 'reason' => ''] + $person);
+    }
+
+    public static function updateEntry(int $id): void
+    {
+        $person = self::submittedEntry($id);
+        $v = ['name' => input('name', 120), 'staff_code' => input('staff_code', 50), 'designation' => input('designation', 120), 'recommendation' => input('recommendation', 60), 'reason' => input('reason', 200), 'answers' => []];
+        foreach (array_keys(Scoring::REMARKS) as $field) {
+            $v[$field] = input($field, 4000);
+        }
+        $sent = is_array($_POST['answers'] ?? null) ? $_POST['answers'] : [];
+        for ($n = 1; $n <= Scoring::QUESTIONS; $n++) {
+            $value = $sent[$n] ?? '';
+            if (in_array($value, ['1', '2', '3', '4', '5', 'NA'], true)) {
+                $v['answers'][$n] = $value === 'NA' ? 'NA' : (int) $value;
+            }
+        }
+        $error = match (true) {
+            $v['name'] === '' => 'Enter the name.',
+            $v['reason'] === '' => 'Give a reason for the change.',
+            default => '',
+        };
+        if ($error === '') {
+            try {
+                Assessments::correct($id, $v, $v['answers'], $v, $v['reason']);
+            } catch (HttpError $x) {
+                $error = $x->getMessage();
+            }
+        }
+        if ($error !== '') {
+            self::entryForm($person, $v, $error);
+            return;
+        }
+        flash('success', 'The entry has been saved and the score calculated again.');
+        redirect("/admin/personnel/$id");
+    }
+
+    public static function deleteEntry(int $id): void
+    {
+        $person = People::get($id, null);
+        Assessments::delete($id);
+        flash('success', "The entry of {$person['name']} by {$person['user_name']} has been deleted.");
+        redirect(input('from', 10) === 'report' ? '/admin/reports/performance' : '/admin/personnel');
+    }
+
     public static function reopen(int $id): void
     {
         People::get($id, null);

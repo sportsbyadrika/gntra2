@@ -111,6 +111,60 @@ final class Assessments
         });
     }
 
+    /**
+     * A correction by the admin. The assessment stays submitted and the total is calculated again.
+     * @param array<string,string>     $person  name, staff_code, designation
+     * @param array<int, int|string>   $answers all 20, 1..5 or 'NA'
+     * @param array<string,string>     $remarks the fields of Scoring::REMARKS and the recommendation
+     */
+    public static function correct(int $personId, array $person, array $answers, array $remarks, string $reason): void
+    {
+        Db::transaction(static function () use ($personId, $person, $answers, $remarks, $reason): void {
+            $a = Db::row('SELECT a.*, p.category FROM assessments a JOIN personnel p ON p.id = a.personnel_id WHERE p.id = ? FOR UPDATE', [$personId]) ?? throw new HttpError(404);
+            if ($a['status'] !== 'submitted') {
+                throw new HttpError(422, 'Only a submitted assessment can be edited here. The team leader can still edit this one.');
+            }
+            $missing = Scoring::missing($answers, $remarks['evidence'], $remarks['recommendation'], $a['category']);
+            if ($missing) {
+                throw new HttpError(422, 'Still needed: ' . implode(', ', $missing) . '.');
+            }
+            $changes = [];
+            foreach (People::answers([$a['id']])[$a['id']] as $n => $old) {
+                if ($old !== $answers[$n]) {
+                    $na = $answers[$n] === 'NA';
+                    Db::run('UPDATE assessment_answers SET score = ?, is_na = ? WHERE assessment_id = ? AND question_number = ?', [$na ? null : $answers[$n], (int) $na, $a['id'], $n]);
+                    $changes[] = "Q$n $old to {$answers[$n]}";
+                }
+            }
+            $result = Scoring::calculate($answers);
+            Db::run('UPDATE personnel SET name = ?, staff_code = ?, designation = ? WHERE id = ?', [$person['name'], $person['staff_code'], $person['designation'], $personId]);
+            Db::run('UPDATE assessments SET total = ?, grade = ?, updated_at = ? WHERE id = ?', [$result['total'], $result['grade'], date('Y-m-d H:i:s'), $a['id']]);
+            foreach ([...array_keys(Scoring::REMARKS), 'recommendation'] as $field) {
+                Db::run("UPDATE assessments SET `$field` = ? WHERE id = ?", [$remarks[$field] === '' ? null : $remarks[$field], $a['id']]);
+            }
+            audit('assessment_corrected', "Personnel ID $personId. Reason: $reason. Total " . fmt_score($a['total']) . ' to ' . fmt_score($result['total']) . ($changes ? '. ' . implode(', ', $changes) : ''));
+        });
+    }
+
+    /** When the admin last corrected a submitted assessment, or null. */
+    public static function correctedAt(array $person): ?string
+    {
+        return $person['status'] !== 'submitted' ? null : Db::value(
+            "SELECT MAX(created_at) FROM audit_logs WHERE action = 'assessment_corrected' AND detail LIKE ? AND created_at >= ?",
+            ["Personnel ID {$person['id']}.%", $person['submitted_at']]
+        );
+    }
+
+    /** The admin can delete an entry in any state. Answers and the review go with it. */
+    public static function delete(int $personId): void
+    {
+        Db::transaction(static function () use ($personId): void {
+            $p = People::get($personId, null);
+            Db::run('DELETE FROM personnel WHERE id = ?', [$personId]);
+            audit('entry_deleted', "Personnel ID $personId. {$p['name']}" . ($p['staff_code'] !== '' ? " ({$p['staff_code']})" : '') . ", team leader {$p['user_name']}, {$p['status']}" . ($p['total'] !== null ? ', total ' . fmt_score($p['total']) : ''));
+        });
+    }
+
     public static function reopen(int $personId, string $reason): void
     {
         Db::transaction(static function () use ($personId, $reason): void {

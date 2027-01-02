@@ -37,7 +37,8 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 2. The team lead sets a new password, then adds a module, sub-modules with leads, and personnel.
 3. Each answer is saved at once. **Pending** means nothing is saved, **Ongoing** means something is saved, **Submitted** means locked.
 4. After submission, *Report* opens a printable page of that person in a new tab, with all scores, remarks and the submission time. Use Print, then *Save as PDF*, to keep a copy. The admin's report also includes the Deputy Director review.
-5. If a mistake is found after submission, the admin can reopen that assessment and must give a reason.
+5. If a mistake is found after submission, the admin can reopen that assessment for the team lead, or correct it directly with *Edit entry*. Both need a reason, and a correction is shown on the assessment and its report.
+6. The admin can delete an entry of a team lead from *Personnel* or from the report. This cannot be undone.
 
 ### Written exams
 
@@ -45,7 +46,7 @@ If a page shows "Something went wrong", read `storage/logs/app.log` in File Mana
 2. Admin adds the exam: *Exams* > *Add exam*, with its name, number of series (up to 20) and total marks. The highest marks of each series, for example `10,15,22,3` for a total of 50, are optional.
 3. Admin adds the official: *Officials* > *Add official*, and sends the temporary password privately.
 4. The official opens the exam, types the marks of each series and presses *Save scores*. The total is calculated. Officials can correct saved marks, and every correction is kept in *Activity*.
-5. Admin sees and exports the scores from *Exams* > *View scores*.
+5. Admin sees, corrects and exports the scores from *Exams* > *View scores*.
 
 ### Reports
 

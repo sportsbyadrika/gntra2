@@ -18,6 +18,7 @@ final class Report
             'questions'  => People::questions($person),
             'answers'    => $answers,
             'result'     => Scoring::calculate($answers),
+            'corrected'  => Assessments::correctedAt($person),
             'withReview' => $withReview && $person['reviewed_at'] !== null,
         ]);
     }

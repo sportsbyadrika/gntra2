@@ -71,6 +71,20 @@ final class Employees
         };
     }
 
+    /** @param array<string,string> $r code, name, email and category */
+    private static function problem(array $r): string
+    {
+        return match (true) {
+            $r['code'] === '' => 'Enter the employee ID.',
+            !preg_match('~^[A-Za-z0-9][A-Za-z0-9 ./_-]{0,39}$~D', $r['code']) => 'The employee ID can have only English letters, numbers, spaces and . / _ - (at most 40).',
+            $r['name'] === '' => 'Enter the name.',
+            mb_strlen($r['name']) > 120 => 'The name is too long.',
+            mb_strlen($r['email']) > 190 || !filter_var($r['email'], FILTER_VALIDATE_EMAIL) => 'Enter a valid email.',
+            self::category($r['category']) === null => 'The category must be Empanelled or On-role.',
+            default => '',
+        };
+    }
+
     /** Adds new employees and updates those whose employee ID is already here, or changes nothing if any row has a mistake. */
     public static function import(): void
     {
@@ -78,16 +92,7 @@ final class Employees
         $seen = [];
         foreach ($rows as $line => $r) {
             $code = mb_strtolower($r['code']);
-            $problem = match (true) {
-                $r['code'] === '' => 'Enter the employee ID.',
-                !preg_match('~^[A-Za-z0-9][A-Za-z0-9 ./_-]{0,39}$~D', $r['code']) => 'The employee ID can have only English letters, numbers, spaces and . / _ - (at most 40).',
-                isset($seen[$code]) => "The employee ID is the same as in row {$seen[$code]}.",
-                $r['name'] === '' => 'Enter the name.',
-                mb_strlen($r['name']) > 120 => 'The name is too long.',
-                mb_strlen($r['email']) > 190 || !filter_var($r['email'], FILTER_VALIDATE_EMAIL) => 'Enter a valid email.',
-                self::category($r['category']) === null => 'The category must be Empanelled or On-role.',
-                default => '',
-            };
+            $problem = isset($seen[$code]) && $code !== '' ? "The employee ID is the same as in row {$seen[$code]}." : self::problem($r);
             $seen[$code] ??= $line;
             if ($problem !== '') {
                 $errors[] = "Row $line" . ($r['name'] !== '' ? " ({$r['name']})" : '') . ": $problem";
@@ -116,9 +121,44 @@ final class Employees
         redirect('/admin/employees');
     }
 
+    private static function employee(int $id): array
+    {
+        return Db::row('SELECT * FROM employees WHERE id = ?', [$id]) ?? throw new HttpError(404);
+    }
+
+    public static function edit(int $id, string $error = '', array $v = []): void
+    {
+        $e = self::employee($id);
+        if ($error !== '') {
+            http_response_code(422);
+        }
+        View::show('admin/employee', ['title' => 'Edit employee', 'nav' => 'employees', 'id' => $id, 'v' => $v ?: ['code' => $e['employee_code']] + $e, 'error' => $error]);
+    }
+
+    public static function update(int $id): void
+    {
+        $old = self::employee($id);
+        $v = ['code' => input('code', 40), 'name' => input('name', 120), 'email' => mb_strtolower(input('email', 190)), 'category' => input('category', 20)];
+        $error = self::problem($v);
+        if ($error === '') {
+            try {
+                Db::run('UPDATE employees SET employee_code = ?, name = ?, email = ?, category = ? WHERE id = ?', [$v['code'], $v['name'], $v['email'], self::category($v['category']), $id]);
+                audit('employee_updated', $old['employee_code'] . ($old['employee_code'] === $v['code'] ? '' : ' to ' . $v['code']));
+                flash('success', 'The details have been saved.');
+                redirect('/admin/employees');
+            } catch (\PDOException $x) {
+                if (!Db::isDuplicate($x)) {
+                    throw $x;
+                }
+                $error = 'Another employee already has this employee ID.';
+            }
+        }
+        self::edit($id, $error, $v);
+    }
+
     public static function delete(int $id): void
     {
-        $employee = Db::row('SELECT * FROM employees WHERE id = ?', [$id]) ?? throw new HttpError(404);
+        $employee = self::employee($id);
         try {
             Db::run('DELETE FROM employees WHERE id = ?', [$id]);
             audit('employee_deleted', $employee['employee_code']);

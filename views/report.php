@@ -49,6 +49,7 @@ $details = array_filter([
             <tr><th scope="row">Role questions</th><td><?= $result['role'] ?> of 40</td></tr>
             <?php if ($result['scored'] < 20): ?><tr><th scope="row">Marked NA</th><td><?= 20 - $result['scored'] ?> (left out of the total)</td></tr><?php endif ?>
             <tr class="report-total"><th scope="row">Total (out of 100)</th><td><strong><?= fmt_score($person['total']) ?></strong> <?= e($person['grade']) ?></td></tr>
+            <?php if ($corrected): ?><tr><th scope="row">Correction</th><td>Corrected by the administrator on <?= fmt_time($corrected) ?></td></tr><?php endif ?>
             <tr><th scope="row">Recommendation</th><td><?= e($person['recommendation']) ?></td></tr>
         </table>
     </section>

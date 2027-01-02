@@ -1,10 +1,10 @@
-<a class="mb-3 inline-flex items-center gap-1 text-sm text-blue-600 hover:underline" href="<?= e(url($editable ? '/exams' : '/admin/exams')) ?>"><?= icon('left') ?>Back to exams</a>
+<a class="mb-3 inline-flex items-center gap-1 text-sm text-blue-600 hover:underline" href="<?= e(url($back)) ?>"><?= icon('left') ?>Back</a>
 <div class="mb-4 flex flex-wrap items-center justify-between gap-2">
     <div>
         <h1 class="text-lg font-semibold"><?= e($exam['name']) ?></h1>
         <p class="text-sm text-slate-500"><?= (int) $exam['series_count'] ?> series, total marks <?= fmt_marks($exam['total_marks']) ?></p>
     </div>
-    <?php if (!$editable): ?><a class="btn btn-light" href="<?= e(url("$path/export")) ?>"><?= icon('download') ?>Export CSV</a><?php endif ?>
+    <?php if (!$editable): ?><div class="flex flex-wrap gap-2"><a class="btn btn-light" href="<?= e(url("$path/scores", $filters)) ?>"><?= icon('edit') ?>Edit scores</a><a class="btn btn-light" href="<?= e(url("$path/export")) ?>"><?= icon('download') ?>Export CSV</a></div><?php endif ?>
 </div>
 <div class="mb-3 flex flex-wrap items-center gap-2">
     <?php foreach (['' => 'All', 'pending' => 'Not entered', 'entered' => 'Entered'] as $code => $label): ?>

@@ -389,6 +389,28 @@ $missing = static fn (string $v) => $admin->get("/admin/reports/performance?miss
 check('filter for a missing team leader score', $missing('lead')->has('Anu <b>') && !$admin->has('Binu K') && !$admin->has('>E3<'));
 check('filter for a missing exam result', $missing('exam')->has('Binu K') && $admin->has('>E3<') && !$admin->has('>001<') && $missing('any')->has('>001<'));
 check('filter also applies to the export', !str_contains($admin->get('/admin/reports/performance/export?missing=lead')->body, 'Binu K'));
+echo "Corrections by the admin\n";
+$entry = ['name' => 'software empanelled', 'staff_code' => 'E2', 'designation' => '', 'evidence' => 'Ticket T-1', 'recommendation' => 'Continue the engagement', 'reason' => 'Typing mistake', 'answers' => array_fill(1, 20, '4')];
+$admin->get("/admin/personnel/$p");
+check('an assessment that is not submitted cannot be edited here', $status($p) === 'ongoing' && $admin->post("/admin/personnel/$p/edit", $entry)->status === 422);
+$answer($a, $p, 4, '4');
+$a->get('/dashboard')->post("/personnel/$p/submit");
+check('admin opens the entry with its scores', $status($p) === 'submitted' && $admin->get("/admin/personnel/$p/edit")->status === 200 && substr_count($admin->body, ' checked') === 20);
+check('correction needs a reason, all answers and evidence', $admin->post("/admin/personnel/$p/edit", ['reason' => ''] + $entry)->status === 422 && $admin->post("/admin/personnel/$p/edit", ['answers' => [1 => '4']] + $entry)->has('19 questions') && $admin->post("/admin/personnel/$p/edit", ['answers' => array_fill(1, 20, '5'), 'evidence' => ''] + $entry)->has('evidence') && Db::value('SELECT total FROM assessments WHERE personnel_id = ?', [$p]) === '88.0');
+$admin->post("/admin/personnel/$p/edit", $entry);
+$log = (string) Db::value("SELECT detail FROM audit_logs WHERE action = 'assessment_corrected'");
+check('correction saved, total calculated again and logged', $admin->status === 303 && $status($p) === 'submitted' && Db::value('SELECT total FROM assessments WHERE personnel_id = ?', [$p]) === '80.0' && str_contains($log, 'Typing mistake. Total 88.0 to 80.0. Q13 5 to 4'), $log);
+check('correction is shown to the team lead and in the report', $a->get("/personnel/$p/assessment")->has('Corrected by the administrator') && $a->get("/personnel/$p/report")->has('Corrected by the administrator'));
+check('team lead and official cannot edit or delete through admin pages', $a->get('/dashboard')->post("/admin/personnel/$p/delete")->status === 404 && $a->post("/admin/personnel/$p/edit", $entry)->status === 404 && $o->post("/admin/personnel/$p/delete")->status === 404 && $o->post("/admin/exams/$xa/scores")->status === 404 && $status($p) === 'submitted');
+check('delete box names the person', $admin->get('/admin/personnel')->has('Delete the entry of software empanelled?') && $admin->get('/admin/reports/performance')->has('Delete the entry of software empanelled?') && $admin->get("/admin/personnel/$p")->has('Delete the entry of software empanelled?'));
+check('report counts the corrected entry', $admin->get('/admin/reports/performance')->has('Average of 3 entries'));
+$aid = (int) Db::value('SELECT id FROM assessments WHERE personnel_id = ?', [$p]);
+$admin->post("/admin/personnel/$p/delete", ['from' => 'report']);
+check('admin deletes an entry with its answers, and it is logged', str_ends_with($admin->location, '/admin/reports/performance') && Db::value('SELECT COUNT(*) FROM personnel WHERE id = ?', [$p]) === 0 && Db::value('SELECT COUNT(*) FROM assessment_answers WHERE assessment_id = ?', [$aid]) === 0 && str_contains((string) Db::value("SELECT detail FROM audit_logs WHERE action = 'entry_deleted'"), 'software empanelled') && $admin->follow()->has('Average of 2 entries'));
+$admin->get("/admin/exams/$xa/scores?q=E2")->post("/admin/exams/$xa/scores?q=E2", ['marks' => [$ids['E2'] => [1 => '9', 2 => '0', 3 => '20', 4 => '2']], 'before' => [$ids['E2'] => '8,0,20,2']]);
+check('admin corrects exam marks', $sum($xa, $ids['E2']) === '31.00' && str_contains($admin->location, "/admin/exams/$xa/scores?q=E2"), $admin->location);
+$edit = static fn (array $v) => $admin->get("/admin/employees/{$ids['E3']}/edit")->post("/admin/employees/{$ids['E3']}/edit", $v + ['code' => 'E3', 'name' => 'Chandran', 'email' => 'c@example.test', 'category' => 'on_role'])->status;
+check('admin edits an employee, with a unique ID', $edit(['code' => 'E2']) === 422 && $edit(['email' => 'x']) === 422 && $edit(['email' => 'chandran@example.test']) === 303 && Db::value("SELECT email FROM employees WHERE employee_code = 'E3'") === 'chandran@example.test');
 check('report filter', $admin->get('/admin/reports/performance?q=E3')->has('Chandran') && !$admin->has('Binu K'));
 check('others cannot open reports', $o->get('/admin/reports/performance')->status === 404 && $a->get('/admin/reports')->status === 404);
 
